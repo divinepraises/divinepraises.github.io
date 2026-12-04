@@ -293,12 +293,10 @@ export async function showMenaionDate(
       else feastName = `, <i>${forefeast} ${feast["name"]}</i>`;
     }
     if ("postfeast" in dayData) {
-      if (
-        !(
-          mm === "02" &&
-          cancelPostfeastHypapante(dd, season, seasonWeek, dayOfWeek)
-        )
-      ) {
+      if (!(
+        mm === "02" &&
+        cancelPostfeastHypapante(dd, season, seasonWeek, dayOfWeek)
+      )) {
         let feast = await getData(
           `${address}\\menaion\\${dayData["postfeast"]}.json`,
         );

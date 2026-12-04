@@ -1,20 +1,7 @@
 {
-  "psalms_1": [
-    4,
-    6,
-    12,
-    24,
-    30,
-    90
-  ],
-  "psalms_2": [
-    50,
-    101
-  ],
-  "psalms_3": [
-    69,
-    142
-  ],
+  "psalms_1": [4, 6, 12, 24, 30, 90],
+  "psalms_2": [50, 101],
+  "psalms_3": [69, 142],
   "god_is_with_us": [
     "for God is with us!",
     "God is with us! Understand, all you nations, and submit yourselves,",

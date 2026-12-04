@@ -1,10 +1,6 @@
 {
   "class": 5,
   "postfeast": "08//15",
-  "name": [
-    "Myron"
-  ],
-  "type": [
-    "martyr"
-  ]
+  "name": ["Myron"],
+  "type": ["martyr"]
 }

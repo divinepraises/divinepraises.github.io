@@ -1,10 +1,6 @@
 {
   "note": "<div class=\"rubric\">There are two sets of texts for Royal Hours. We follow the tradition represented by Pochaiv Flowery Triodions, Lviv Horologions, modern Basilian editions and MCI.</div><br>",
-  "psalms": [
-    5,
-    2,
-    21
-  ],
+  "psalms": [5, 2, 21],
   "troparion": "<i>(Tone 1)</i> When You ascended Your cross, O Christ,* You crushed the tyranny and power of the enemy;* it is neither an angel nor a human,* but God Himself Who saves us:* O Lord, glory to You.",
   "stichera": [
     "8",

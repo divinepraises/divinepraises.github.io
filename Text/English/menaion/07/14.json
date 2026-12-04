@@ -1,11 +1,5 @@
 {
   "class": 6,
-  "name": [
-    "Aquila",
-    "Cyricus and Julitta"
-  ],
-  "type": [
-    "apostle",
-    "martyrs"
-  ]
+  "name": ["Aquila", "Cyricus and Julitta"],
+  "type": ["apostle", "martyrs"]
 }

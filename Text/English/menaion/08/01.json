@@ -2,12 +2,8 @@
   "note": "The Dormition Fast starts today.",
   "class": 7,
   "day name": "The Procession with the Holy Relics of the Precious and Life-Giving Cross of the Lord; The Seven Holy Martyrs Maccabees, and their mother, Solome, and their teacher, Eleazar. Our Venerable Father Alphonsus Liguori.",
-  "name": [
-    "Maccabees, and their mother, Solome, and their teacher, Eleazar"
-  ],
-  "type": [
-    "martyrs"
-  ],
+  "name": ["Maccabees, and their mother, Solome, and their teacher, Eleazar"],
+  "type": ["martyrs"],
   "crossDismissal": ", the veneration of Which we celebrate today",
   "as theotokion": true,
   "troparia": [

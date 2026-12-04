@@ -1,16 +1,7 @@
 {
   "class": 4,
-  "title": [
-    "",
-    ", Founder and Hegumen of the Grottaferrata Monastery"
-  ],
-  "name": [
-    "Callistratus and those with him",
-    "venerable Nilus"
-  ],
-  "type": [
-    "martyrs",
-    ""
-  ],
+  "title": ["", ", Founder and Hegumen of the Grottaferrata Monastery"],
+  "name": ["Callistratus and those with him", "venerable Nilus"],
+  "type": ["martyrs", ""],
   "no_kathisma": true
 }

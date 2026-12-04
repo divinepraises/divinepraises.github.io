@@ -1491,7 +1491,8 @@ export async function makeLytia(
   } else {
     const lytiaPrayers = vigilVespersData["lytia_prayers"];
 
-    document.getElementById("lytia_selector").innerHTML = `<div class="rubric">${vigilVespersData["lytia_rubric"]}</div><br>
+    document.getElementById("lytia_selector").innerHTML =
+      `<div class="rubric">${vigilVespersData["lytia_rubric"]}</div><br>
           <label><input type="radio" name="countryChoice" value="canada" checked>${vigilVespersData["lytia_locations"][0]}</label><br>
           <label><input type="radio" name="countryChoice" value="other">${vigilVespersData["lytia_locations"][1]}</label>
           <br><br>`;
@@ -2756,12 +2757,10 @@ export async function makeAposticha(
                 <i>${apostVerses[1]}</i><br><br>
                 ${apostOcto[2]}<br><br>
                 `;
-      if (
-        !(
-          "aposticha" in vespersMenaionData ||
-          "additional_aposticha" in vespersMenaionData
-        )
-      ) {
+      if (!(
+        "aposticha" in vespersMenaionData ||
+        "additional_aposticha" in vespersMenaionData
+      )) {
         // see triodion p 205 of pdf (ca of the book) on what to get for presanctified on Fri
         // (muchenychen - because other 3 are used at ps140, and, at glory, mertven)
         // Dol p404 agrees.

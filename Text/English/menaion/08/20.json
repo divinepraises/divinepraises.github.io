@@ -1,10 +1,6 @@
 {
   "class": 5,
   "postfeast": "08//15",
-  "name": [
-    "Samuel"
-  ],
-  "type": [
-    "prophet"
-  ]
+  "name": ["Samuel"],
+  "type": ["prophet"]
 }

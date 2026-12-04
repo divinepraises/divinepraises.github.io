@@ -1,5 +1,7 @@
 {
-  "month": {"name": ["first possible occurrence", "last possible occurrence"]},
+  "month": {
+    "name": ["first possible occurrence", "last possible occurrence"]
+  },
   "07": {
     "perpetual_help": [1, 7],
     "six_councils": [13, 19]

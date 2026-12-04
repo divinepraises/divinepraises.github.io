@@ -1,23 +1,7 @@
 {
   "class": 4,
-  "title": [
-    " of Amastris",
-    "",
-    " Matskiv"
-  ],
-  "name": [
-    "martyr Hyacinth",
-    "Emilian",
-    "martyr Tarsykiya"
-  ],
-  "type": [
-    "",
-    "martyr",
-    ""
-  ],
-  "saint": [
-    "Holy",
-    "Holy",
-    "Blessed"
-  ]
+  "title": [" of Amastris", "", " Matskiv"],
+  "name": ["martyr Hyacinth", "Emilian", "martyr Tarsykiya"],
+  "type": ["", "martyr", ""],
+  "saint": ["Holy", "Holy", "Blessed"]
 }
