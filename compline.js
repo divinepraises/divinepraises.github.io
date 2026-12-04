@@ -1071,24 +1071,32 @@ export function constructMenaionCanon(canonData, full, dayOfWeek) {
 
     canon += `<div class=rubric>Ode ${ode_n}</div>`;
 
-    var n_trop = ode["troparia"]
-      .map((element) => element.length)
-      .reduce((a, b) => a + b, 0);
+    var n_trop_per_ode = ode["troparia"].map((element) => element.length);
+    var n_trop = n_trop_per_ode.reduce((a, b) => a + b, 0);
+
     var repetition_min = Math.trunc(tropNumOde / n_trop);
     var repetitionScheme = Array(n_trop).fill(repetition_min);
     if (tropNumOde != 0) var trop_left = tropNumOde - repetition_min * n_trop;
     else var trop_left = n_trop;
     var i = 0;
     while (trop_left > 0) {
-      repetitionScheme[i] += 1;
+      for (let [canon_idx, n_trop_canon] of n_trop_per_ode.entries()) {
+        let idx_to_augment =
+          (i % n_trop_canon) +
+          n_trop_per_ode.slice(0, canon_idx).reduce((a, b) => a + b, 0);
+        repetitionScheme[idx_to_augment] += 1;
+        trop_left -= 1;
+        if (trop_left === 0) break;
+      }
       i += 1;
-      trop_left -= 1;
     }
+
     i = 0;
     while (i < hirmRep) {
       canon += `<b>${ode["hirmos"]}</b><br><br>`;
       i += 1;
     }
+
     var index = 0;
     var n_trop_added = 0;
     var nTropWithReps = repetitionScheme.reduce((a, b) => a + b, 0);
