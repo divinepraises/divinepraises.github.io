@@ -1491,12 +1491,9 @@ export async function makeLytia(
   } else {
     const lytiaPrayers = vigilVespersData["lytia_prayers"];
 
-    document.getElementById("lytia_selector").innerHTML = `
-          <div class="rubric">The detailed lists of saints in square brackets are not in official books, but are included in popular books in Canada.</div>
-          <div class="rubric">Family names in parentheses are given for reference, they are not supposed to be pronounced.</div><br>
-          <div class="rubric">Please select your location to add local saints:</div>
-          <label><input type="radio" name="countryChoice" value="canada" checked> North America.</label><br>
-          <label><input type="radio" name="countryChoice" value="other"> Elsewhere.</label>
+    document.getElementById("lytia_selector").innerHTML = `<div class="rubric">${vigilVespersData["lytia_rubric"]}</div><br>
+          <label><input type="radio" name="countryChoice" value="canada" checked>${vigilVespersData["lytia_locations"][0]}</label><br>
+          <label><input type="radio" name="countryChoice" value="other">${vigilVespersData["lytia_locations"][1]}</label>
           <br><br>`;
     document
       .getElementById("lytia_selector")
