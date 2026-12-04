@@ -1074,21 +1074,26 @@ export function constructMenaionCanon(canonData, full, dayOfWeek) {
     var n_trop_per_ode = ode["troparia"].map((element) => element.length);
     var n_trop = n_trop_per_ode.reduce((a, b) => a + b, 0);
 
-    var repetition_min = Math.trunc(tropNumOde / n_trop);
-    var repetitionScheme = Array(n_trop).fill(repetition_min);
-    if (tropNumOde != 0) var trop_left = tropNumOde - repetition_min * n_trop;
-    else var trop_left = n_trop;
-    var i = 0;
-    while (trop_left > 0) {
-      for (let [canon_idx, n_trop_canon] of n_trop_per_ode.entries()) {
-        let idx_to_augment =
-          (i % n_trop_canon) +
-          n_trop_per_ode.slice(0, canon_idx).reduce((a, b) => a + b, 0);
-        repetitionScheme[idx_to_augment] += 1;
-        trop_left -= 1;
-        if (trop_left === 0) break;
+    var repetitionScheme;
+    if (tropNumOde === 0) {
+      var repetitionScheme = Array(n_trop).fill(1);
+    } else {
+      var repetition_min = Math.trunc(tropNumOde / n_trop);
+      repetitionScheme = Array(n_trop).fill(repetition_min);
+      if (tropNumOde != 0) var trop_left = tropNumOde - repetition_min * n_trop;
+      else var trop_left = n_trop;
+      var i = 0;
+      while (trop_left > 0) {
+        for (let [canon_idx, n_trop_canon] of n_trop_per_ode.entries()) {
+          let idx_to_augment =
+            (i % n_trop_canon) +
+            n_trop_per_ode.slice(0, canon_idx).reduce((a, b) => a + b, 0);
+          repetitionScheme[idx_to_augment] += 1;
+          trop_left -= 1;
+          if (trop_left === 0) break;
+        }
+        i += 1;
       }
-      i += 1;
     }
 
     i = 0;
@@ -1097,19 +1102,21 @@ export function constructMenaionCanon(canonData, full, dayOfWeek) {
       i += 1;
     }
 
-    var index = 0;
+    var i_in_ode = 0;
     var n_trop_added = 0;
     var nTropWithReps = repetitionScheme.reduce((a, b) => a + b, 0);
     var isNotShortOde = nTropWithReps > 2;
     var ode_len;
     for (let [canon_idx, canon_ode] of ode["troparia"].entries()) {
+      if (canon_idx < refrains.length) var refrain = refrains[canon_idx];
+      else refrain = refrains[0];
       ode_len = canon_ode.length;
-      if (index > 0 && ode_len > 0)
+      if (i_in_ode > 0 && ode_len > 0)
         canon += `<div class=rubric>Another canon:</div>`;
       for (let [tropar_idx, tropar] of canon_ode.entries()) {
-        var n_rep = repetitionScheme[index];
-        i = 0;
-        while (i < n_rep) {
+        var n_rep = repetitionScheme[i_in_ode];
+        while (n_rep > 0) {
+          n_rep -= 1;
           if (
             matinslike &&
             ode_n === "8" &&
@@ -1141,16 +1148,13 @@ export function constructMenaionCanon(canonData, full, dayOfWeek) {
             Object.hasOwn(ode["special_refrains"][canon_idx], tropar_idx)
           ) {
             canon += `<i>${ode["special_refrains"][canon_idx][tropar_idx]}</i><br><br>${tropar}<br><br>`;
-          } else if (tropar_idx === ode_len - 1) {
-            canon += `<i>${theotokionRefrain}</i><br><br>${tropar}<br><br>`;
           } else {
             // in the middle: add refrain
-            canon += `<i>${refrains[canon_idx]}</i><br><br>${tropar}<br><br>`;
+            canon += `<i>${refrain}</i><br><br>${tropar}<br><br>`;
           }
-          i += 1;
           n_trop_added += 1;
         }
-        index += 1;
+        i_in_ode += 1;
       }
     }
     if (matinslike && ode_n === "8") canon += `<i>${wePraise}</i><br><br>`;

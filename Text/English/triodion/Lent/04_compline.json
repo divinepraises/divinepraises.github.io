@@ -33,7 +33,9 @@
       "ode": "2",
       "hirmos": "Attend, O heaven, and I shall speak — and sing in praise of Christ, who took flesh from a Virgin and came to dwell among us.",
       "special_refrains": [
-        {},
+        {
+          "6": "O most holy Mother of God, save us."
+        },
         {
           "4": "Venerable Mother Mary, pray to God for us."
         }
