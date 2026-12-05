@@ -1,18 +1,6 @@
 {
   "class": 5,
-  "title": [
-    "",
-    "",
-    " of Rila"
-  ],
-  "name": [
-    "Joel",
-    "Varus",
-    "venerable John"
-  ],
-  "type": [
-    "prophet",
-    "martyr",
-    ""
-  ]
+  "title": ["", "", " of Rila"],
+  "name": ["Joel", "Varus", "venerable John"],
+  "type": ["prophet", "martyr", ""]
 }

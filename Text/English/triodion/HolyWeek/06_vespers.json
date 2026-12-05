@@ -19,19 +19,14 @@
     "and cast lots upon my vesture.",
     "O God, my God, look upon me; why have you forsaken me?"
   ],
-  "readings": [
-    "Exodus 33:11-23"
-  ],
+  "readings": ["Exodus 33:11-23"],
   "second_prokimenon": [
     "4",
     "O Lord, plead my cause against my foes;",
     "fight those who fight me.",
     "Take up your buckler and shield; arise to help me."
   ],
-  "second_reading": [
-    "Job 42:12-17",
-    "Isaiah 52:13-54:1"
-  ],
+  "second_reading": ["Job 42:12-17", "Isaiah 52:13-54:1"],
   "epistle": [
     [
       "6",
@@ -48,7 +43,11 @@
       "aunts have broken my heart; I have reached the end of my strength.",
       "Let their eyes be darkened that they may not see."
     ],
-    [["Matthew 27:1-38;Luke 23:39-43;Matthew 27:39-54;John 19:31-37;Matthew 27:5-61"]]
+    [
+      [
+        "Matthew 27:1-38;Luke 23:39-43;Matthew 27:39-54;John 19:31-37;Matthew 27:5-61"
+      ]
+    ]
   ],
   "aposticha": [
     "2, Podoben “When from the Tree…” (self-podoben)",

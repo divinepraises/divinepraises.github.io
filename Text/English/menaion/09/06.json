@@ -1,21 +1,13 @@
 {
   "class": 6,
-  "day name": ["Commemoration of the Miracle Performed at Colossus in Chone by the Archangel Michael, ", "", ""],
-  "title": [
-    "",
+  "day name": [
+    "Commemoration of the Miracle Performed at Colossus in Chone by the Archangel Michael, ",
     "",
     ""
   ],
-  "name": [
-    "Michael",
-    "Eudoxius",
-    "Archipus"
-  ],
-  "type": [
-    "archangel",
-    "martyr",
-    "venerable"
-  ],
+  "title": ["", "", ""],
+  "name": ["Michael", "Eudoxius", "Archipus"],
+  "type": ["archangel", "martyr", "venerable"],
   "troparia": [
     "<i>(Tone 4)</i> O prince of the heavenly hosts,* we, though unworthy, beg you* to encircle us through your prayers* under the shelter of the wings of your spiritual glory.* Guard us as we come to you and sincerely cry:* \"Deliver us from dangers,** O prince of the powers on high!\""
   ],

@@ -1,43 +1,131 @@
+@font-face {
+  font-family: "Eagle Lake";
+  src: url("fonts/EagleLake-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+}
+:root {
+  --background: #e9dfc9;
+  --text: #29251f;
+  --redtext: #a13c32;
+  --link: #496779;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #e9e0be;
+    --text: #29251f;
+    --redtext: #a13c32;
+    --link: #496779;
+  }
+}
 body {
-    font-family: Arial, sans-serif;
+  font-family:
+    EB Garamond,
+    serif;
+  font-weight: 400;
+  background-color: var(--background);
+  color: var(--text);
+}
+h1,
+h2,
+h3,
+h4,
+button {
+  font-family: "Eagle Lake", serif;
 }
 .container {
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 0.8rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.8rem;
 }
 .subhead {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: red;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--redtext);
 }
 .rubric {
-    color: red;
-    font-style: italic;
+  color: var(--redtext);
+  font-style: italic;
+}
+.redtext {
+  color: var(--redtext);
 }
 .column {
-    float: left;
+  float: left;
 }
 .left {
-    width: 50%;
+  width: 50%;
 }
 .right {
-    width: 50%;
+  width: 50%;
 }
 .row:after {
-    content: "";
-    display: table;
-    clear: both;
+  content: "";
+  display: table;
+  clear: both;
 }
 button {
-    font-size: 1.5rem;
-    font-weight: bold;
-    width:100%;
+  font-size: 1.1rem;
+  background-color: var(--link);
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+}
+button:hover {
+  background-color: #3b5666;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  border: 1px solid var(--text);
+  padding: 6px 10px;
+  text-align: left;
+}
+th {
+  background-color: #f0f0f0;
+}
+.controls {
+  margin-bottom: 15px;
+}
+.controls input,
+.controls select {
+  font-family: var(--font-family);
+  font-size: 1.2rem;
+  padding: 6px 6px;
+}
+.office {
+  margin-bottom: 15px;
+  font-size: 0.7rem;
+}
+.office select,
+.office button {
+  font-size: 0.7rem;
+  padding: 6px 3px;
+}
+.office select {
+  font-family: var(--font-family);
 }
 html {
   font-size: 150%;
 }
-p, h1, h2, div {
+a {
+  color: var(--link);
+}
+p,
+h1,
+h2,
+div {
   white-space: normal;
   overflow-wrap: break-word;
 }

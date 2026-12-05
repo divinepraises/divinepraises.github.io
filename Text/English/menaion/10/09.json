@@ -1,13 +1,7 @@
 {
   "class": 8,
-  "name": [
-    "James, Son of Alpheus",
-    "Andronikus and his wife Athanasia"
-  ],
-  "type": [
-    "apostle",
-    "venerable"
-  ],
+  "name": ["James, Son of Alpheus", "Andronikus and his wife Athanasia"],
+  "type": ["apostle", "venerable"],
   "troparia": [
     "<i>(Tone 3)</i> Holy apostle James, intercede with the merciful God* to grant to our souls* forgiveness of sins."
   ],

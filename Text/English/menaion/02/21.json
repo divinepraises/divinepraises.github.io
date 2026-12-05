@@ -1,17 +1,8 @@
 {
   "class": 5,
-  "name": [
-    "Timothy of Symbola",
-    "Eustathius, Archbishop of Great Antioch"
-  ],
-  "type": [
-    "venerable",
-    "father among the saints"
-  ],
-  "saint": [
-    "Holy",
-    "Our"
-  ],
+  "name": ["Timothy of Symbola", "Eustathius, Archbishop of Great Antioch"],
+  "type": ["venerable", "father among the saints"],
+  "saint": ["Holy", "Our"],
   "troparia": [
     "<i>(Tone 2)</i> O God of our fathers,* You always deal with us according to your everlasting compassion,* take not your mercy away from us;* but through the prayers of our fathers,* guide our lives along the ways of peace."
   ],

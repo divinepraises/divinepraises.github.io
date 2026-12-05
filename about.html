@@ -1,168 +1,268 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>About</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a href="index.html">Go to the main Page</a>
-<h1>About the project</h1>
-<p>
-    This is an attempt at making a script that compiles divine praises.
-</p>
-<p>
-    It is planned to be consistent with the
-    Galician/Catholic Kyivan version of Slavic-Byzantine rite, and with the resources available in Canada.
-    The plan is to allow switching between different versions later, but so far to focus on this one.
-</p>
-<h1>Contact/contribute</h1>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a href="index.html">Go to the main Page</a>
+    <h1>About the project</h1>
+    <p>This is an attempt at making a script that compiles divine praises.</p>
+    <p>
+      It is planned to be consistent with the Galician/Catholic Kyivan version
+      of Slavic-Byzantine rite, and with the resources available in Canada. The
+      plan is to allow switching between different versions later, but so far to
+      focus on this one.
+    </p>
+    <h1>Contact/contribute</h1>
 
-You can give feedback or join the effort (even reporting typos matters a lot!) either via
-<a href="https://github.com/divinepraises/divinepraises.github.io">our GitHub page</a> or by filling in <a href="https://forms.gle/Sw3vnVAEtnqK3Qyh6">this form</a>.
+    You can give feedback or join the effort (even reporting typos matters a
+    lot!) either via
+    <a href="https://github.com/divinepraises/divinepraises.github.io"
+      >our GitHub page</a
+    >
+    or by filling in
+    <a href="https://forms.gle/Sw3vnVAEtnqK3Qyh6">this form</a>.
 
-<h1>Plan</h1>
-<ol>
-  <li>
-      <b>POC stage 1 - until November 2026</b>. Get the basic structure for every hour but matins in a priest-less mode.
-      At this stage the translations will be sourced from different places
-      (which will be documented here). It is expected that the same text appearing in different places might have different translations.
-  </li>
-  <li>
-      <b>POC stage 2 - until 2028</b>
-      At this point I expect all the hours but matins to be as reliable as the sources of texts.
-      In this time I hope to implement Matins layer by layer: first as a skeleton, then octoechos-only, then have it as full as possible (except for patristic readings and other resonstructioins that require research).
-  </li>
-  <li>
-      <b>Text improvement.</b> If I'm still alive and motivated (or if there are more people working on it), it will be time to get a more coherent set of texts. And because there is no one good way to do it, allow switching text and rubric versions.
-  </li>
-</ol>
-<h1>Sources</h1>
-<h2>Texts</h2>
-This repository contains excerpts from works that may be protected by
-copyright. These excerpts are included solely
-noncommercial purposes. No copyright is claimed on
-these excerpts, and all rights remain with their respective copyright holders.
-<br><br>
-The translations are not aligned (which cases me pain) so the same text in different places can be translated differently.
-<ul>
-  <li>
-      <b>Horologion</b> The general texts are found on internet and are selected to match "The Divine Liturgy: An Anthology for Worship", Ottawa 2004. (referred to as "the Anthology" in what follows)<br>
-      The compline troparia and the default canon are taken from the "Divine Office", Stamford, CT, USA, 2014 (referred to as "English vasylianka" in what follows).<br>
-      The Sunday hypakoe are taken from Royal doors.<br>
-      The lenten troparia and prokimena of the 6th hour are taken from a brochure "Little hours for weekdays of Lent" by Cyrill Kennedy, that itself relies on "The Lenten Triodion" published by the Sisters of St. Basil in Uniontown, Pennsylvania. The prokimena that were different from the Triodion text, were aligned with Triodion using the same translation of the Psalms (Grail) or, where it is substantially different, updated translation of Marquis de Butte.<br>
-      The vespers part of the lesser doxology is adapted from singcon booklets of 2026, and the rest is from Matins booklet from Ottawa.<br>
-      The prayers of the small compline are from the English vasylianka (the first one was adapted from the plural to the singular to follow the Slavonic version).<br>
-      The penitential prayer after compline without priest was adapted from MCI Typica.<br>
-      The prayer after it was translated from <a href="https://drive.google.com/file/d/1RpNY3FDh73OHi1Cu1vXA3KzBCeLZ-U_U/view">a Lviv chasoslov of 1900</a> relying on some orthodox translations of similar prayers.<br>
-      The prayers after compline with a priest are a mix of English Vasylianka and MCI versions.<br>
-      Psalm 118 is from the updated Brenton translation. Psalms 64-67 are from the same source, but wherever they intersect with texts used at Divine Liturgy, the Anthology text is preferred.<br>
-      The other texts of the Nocturn are from English Vasylianka except for troparia and kontakion for the dead, that are taken from the Anthology.<br>
-      Ektenia for the dead is from English Vasylianka except the penultimate clause translated directly from the Ukrainian Vasylianka.<br>
-      Lenten parts of vespers and matins aposticha from Octoechos are taken from English Vasylianka except the Всесвятая Тройце prayer that was taken from MCI.<br>
-      Royal hours of Holy Friday and most of the Pashcal hours are from the English Vasylianka. The readings in Royal hours are from different translations. The paschal stiheron is from MASI Sunday Matins.
-  </li>
-  <li>
-      <b>Psalms</b> are not aligned yet, as this is a POC.<br>
-      Texts of psalms in the Little hours are selected to match the Anthology.<br>
-      Psalms of the first kathisma are taken from the vespers booklet printed in Ottawa. They are reused for Great Compline.<br>
-      Rest of the psalms of the Compline are taken from the English vasylianka.<br>
-      Psalms for royal hours are taken from the version at MCI web site, that seems to follow Grail.
-  </li>
-  <li>
-      <b>Octoechos.</b> From Royal Doors. Matins parts used in Lent are from English Vasylianka.
-  </li>
-  <li>
-      <b>Proper texts.</b> The majority comes from the amazing <a href="https://liturgy.royaldoors.net/">Royal doors</a> web site.<br>
-      A lot of troparia and kontakia are taken from the translation by the sisters of st Basil.<br>
-      Texts for Nativity Royal hours are taken from a UGCC brochure, so I assume they follow vasylianka. The omitted sticheras were supplied from an MCI brochure. The scriptural texts were supplied from NRSVUE translation. Those translations that are too far from the Slavonic text were supplied with comments in square brackets. <br>
-      Pre-Christmas compline canons were mostly adapted from Royal Doors Holy Week matins canons that they are modelled on.<br>
-      Epiphany Great Compline propers and Great canon of st. Andrew were taken from <a href="https://pastyr.ca/">pаstуr.сa project.</a>.
-  </li>
-</ul>
-<h2>Rubrics</h2>
-<ul>
-  <li>
-      <a href="https://docs.google.com/file/d/0B4vzPDufLbhuMEstN1pSU2ZzVG8/edit?usp=sharing">Dolnytsky's Typicon</a>
-      with Устав Богослужінь (link to a text in Ukrainian). Where the Horologion of 1950 contradicts Dolnytsky, I choose
-      Dolnytsky.
-  </li>
-  <li>
-      While I try to make this tool general, triodion will not work for every single year of history (so far).
-      In fact, I limit myself by cases that happen by 2030 (e.g. Annunciation falling on Holy Friday is not implemented here).
-  </li>
-  <li>
-      There are (almost) no rubrics for a <b>laymen's/reader's office</b> in Byzantine rite books, so each local tradition
-      found its own approaches.
-      I rely on
-      <a href="https://samstar-biblio.ucoz.ru/load/arsenij_uralskij_kratkij_ustav/153-1-0-935">Small Typicon by Arseny of Uralsk</a>
-      (link to download a pdf in Church Slavonic) with one exception: for the prayer after Our Father I gave more options that are present in various UGCC brochures.
-      It represents priest-accepting old-believer tradition, that seems to be the closest
-      tradition to UGCC that has a full set of relevant rubrics (in English internet there exists another set of rubrics,
-      popularized by a ROCOR bishop but tracing back to priest-denying old-believers of Vyg).
-      I looked through the horologions scanned as a part of the "Digitalized tradition" project, and those published by Lviv brotherhood
-      sometimes have some more elaborate indications for laymen, but they are not consistent.
-      E.g. <a href="http://dds.edu.ua/ua/articles/2/digitalized-tradition/book/1-liturgical-books/114-Chasoslov.html">1726 Lviv brotherhood horologion</a>
-      suggests the same approach to dismissals as Arseny of Uralsk (changing priest's affirmative dismissal into a petition)
-      in Midnight prayer, but the <a href="https://drive.google.com/file/d/1RpNY3FDh73OHi1Cu1vXA3KzBCeLZ-U_U/view">1900 version</a> that gives an indication to replace ektenias by sets of "Lord have mercy" in a couple places,
-      completely ignores dismissals.
-  </li>
-  <li>
-      <b>Rubrics on shortening</b> of the office are taken from
-      <a href="http://dds.edu.ua/ua/component/abook/book/3-canon-law/11-sobor-lviv-1891-dodatok.html">The appendix to the decisions of Lviv synod of 1891</a>
-      (the document's language is Iazychie (i think?? why???!!!);
-      shortenings are described in Appendix XXX, at page 392 of the text/359 of the pdf).
-      Here is a brief summary:
-      <ul>
-        <li>
-            Vespers: one out of 8 priestly prayers can be said, according to the tone of the week.
-        </li>
-        <li>
-            Small Compline: on weekdays, one psalm is said, according to the day of the week, and the doxology (Glory to God in the highest) is omitted.
-            On Sundays (Saturday night) psalms are omitted and only the doxology is said.
-            If a canon is prescribed, only 2 odes are said:
-            one out the 7 first odes, according to the day of the week, and the 9th.
-        </li>
-        <li>
+    <h1>Plan</h1>
+    <ol>
+      <li>
+        <b>POC stage 1 - until November 2026</b>. Get the basic structure for
+        every hour but matins in a priest-less mode. At this stage the
+        translations will be sourced from different places (which will be
+        documented here). It is expected that the same text appearing in
+        different places might have different translations.
+      </li>
+      <li>
+        <b>POC stage 2 - until 2028</b>
+        At this point I expect all the hours but matins to be as reliable as the
+        sources of texts. In this time I hope to implement Matins layer by
+        layer: first as a skeleton, then octoechos-only, then have it as full as
+        possible (except for patristic readings and other resonstructioins that
+        require research).
+      </li>
+      <li>
+        <b>Text improvement.</b> If I'm still alive and motivated (or if there
+        are more people working on it), it will be time to get a more coherent
+        set of texts. And because there is no one good way to do it, allow
+        switching text and rubric versions.
+      </li>
+    </ol>
+    <h1>Sources</h1>
+    <h2>Texts</h2>
+    This repository contains excerpts from works that may be protected by
+    copyright. These excerpts are included solely noncommercial purposes. No
+    copyright is claimed on these excerpts, and all rights remain with their
+    respective copyright holders.
+    <br /><br />
+    The translations are not aligned (which cases me pain) so the same text in
+    different places can be translated differently.
+    <ul>
+      <li>
+        <b>Horologion</b> The general texts are found on internet and are
+        selected to match "The Divine Liturgy: An Anthology for Worship", Ottawa
+        2004. (referred to as "the Anthology" in what follows)<br />
+        The compline troparia and the default canon are taken from the "Divine
+        Office", Stamford, CT, USA, 2014 (referred to as "English vasylianka" in
+        what follows).<br />
+        The Sunday hypakoe are taken from Royal doors.<br />
+        The lenten troparia and prokimena of the 6th hour are taken from a
+        brochure "Little hours for weekdays of Lent" by Cyrill Kennedy, that
+        itself relies on "The Lenten Triodion" published by the Sisters of St.
+        Basil in Uniontown, Pennsylvania. The prokimena that were different from
+        the Triodion text, were aligned with Triodion using the same translation
+        of the Psalms (Grail) or, where it is substantially different, updated
+        translation of Marquis de Butte.<br />
+        The vespers part of the lesser doxology is adapted from singcon booklets
+        of 2026, and the rest is from Matins booklet from Ottawa.<br />
+        The prayers of the small compline are from the English vasylianka (the
+        first one was adapted from the plural to the singular to follow the
+        Slavonic version).<br />
+        The penitential prayer after compline without priest was adapted from
+        MCI Typica.<br />
+        The prayer after it was translated from
+        <a
+          href="https://drive.google.com/file/d/1RpNY3FDh73OHi1Cu1vXA3KzBCeLZ-U_U/view"
+          >a Lviv chasoslov of 1900</a
+        >
+        relying on some orthodox translations of similar prayers.<br />
+        The prayers after compline with a priest are a mix of English Vasylianka
+        and MCI versions.<br />
+        Psalm 118 is from the updated Brenton translation. Psalms 64-67 are from
+        the same source, but wherever they intersect with texts used at Divine
+        Liturgy, the Anthology text is preferred.<br />
+        The other texts of the Nocturn are from English Vasylianka except for
+        troparia and kontakion for the dead, that are taken from the
+        Anthology.<br />
+        Ektenia for the dead is from English Vasylianka except the penultimate
+        clause translated directly from the Ukrainian Vasylianka.<br />
+        Lenten parts of vespers and matins aposticha from Octoechos are taken
+        from English Vasylianka except the Всесвятая Тройце prayer that was
+        taken from MCI.<br />
+        Royal hours of Holy Friday and most of the Pashcal hours are from the
+        English Vasylianka. The readings in Royal hours are from different
+        translations. The paschal stiheron is from MASI Sunday Matins.
+      </li>
+      <li>
+        <b>Psalms</b> are not aligned yet, as this is a POC.<br />
+        Texts of psalms in the Little hours are selected to match the
+        Anthology.<br />
+        Psalms of the first kathisma are taken from the vespers booklet printed
+        in Ottawa. They are reused for Great Compline.<br />
+        Rest of the psalms of the Compline are taken from the English
+        vasylianka.<br />
+        Psalms for royal hours are taken from the version at MCI web site, that
+        seems to follow Grail.
+      </li>
+      <li>
+        <b>Octoechos.</b> From Royal Doors. Matins parts used in Lent are from
+        English Vasylianka.
+      </li>
+      <li>
+        <b>Proper texts.</b> The majority comes from the amazing
+        <a href="https://liturgy.royaldoors.net/">Royal doors</a> web site.<br />
+        A lot of troparia and kontakia are taken from the translation by the
+        sisters of st Basil.<br />
+        Texts for Nativity Royal hours are taken from a UGCC brochure, so I
+        assume they follow vasylianka. The omitted sticheras were supplied from
+        an MCI brochure. The scriptural texts were supplied from NRSVUE
+        translation. Those translations that are too far from the Slavonic text
+        were supplied with comments in square brackets. <br />
+        Pre-Christmas compline canons were mostly adapted from Royal Doors Holy
+        Week matins canons that they are modelled on.<br />
+        Epiphany Great Compline propers and Great canon of st. Andrew were taken
+        from <a href="https://pastyr.ca/">pаstуr.сa project.</a>.
+      </li>
+    </ul>
+    <h2>Rubrics</h2>
+    <ul>
+      <li>
+        <a
+          href="https://docs.google.com/file/d/0B4vzPDufLbhuMEstN1pSU2ZzVG8/edit?usp=sharing"
+          >Dolnytsky's Typicon</a
+        >
+        with Устав Богослужінь (link to a text in Ukrainian). Where the
+        Horologion of 1950 contradicts Dolnytsky, I choose Dolnytsky.
+      </li>
+      <li>
+        While I try to make this tool general, triodion will not work for every
+        single year of history (so far). In fact, I limit myself by cases that
+        happen by 2030 (e.g. Annunciation falling on Holy Friday is not
+        implemented here).
+      </li>
+      <li>
+        There are (almost) no rubrics for a <b>laymen's/reader's office</b> in
+        Byzantine rite books, so each local tradition found its own approaches.
+        I rely on
+        <a
+          href="https://samstar-biblio.ucoz.ru/load/arsenij_uralskij_kratkij_ustav/153-1-0-935"
+          >Small Typicon by Arseny of Uralsk</a
+        >
+        (link to download a pdf in Church Slavonic) with one exception: for the
+        prayer after Our Father I gave more options that are present in various
+        UGCC brochures. It represents priest-accepting old-believer tradition,
+        that seems to be the closest tradition to UGCC that has a full set of
+        relevant rubrics (in English internet there exists another set of
+        rubrics, popularized by a ROCOR bishop but tracing back to
+        priest-denying old-believers of Vyg). I looked through the horologions
+        scanned as a part of the "Digitalized tradition" project, and those
+        published by Lviv brotherhood sometimes have some more elaborate
+        indications for laymen, but they are not consistent. E.g.
+        <a
+          href="http://dds.edu.ua/ua/articles/2/digitalized-tradition/book/1-liturgical-books/114-Chasoslov.html"
+          >1726 Lviv brotherhood horologion</a
+        >
+        suggests the same approach to dismissals as Arseny of Uralsk (changing
+        priest's affirmative dismissal into a petition) in Midnight prayer, but
+        the
+        <a
+          href="https://drive.google.com/file/d/1RpNY3FDh73OHi1Cu1vXA3KzBCeLZ-U_U/view"
+          >1900 version</a
+        >
+        that gives an indication to replace ektenias by sets of "Lord have
+        mercy" in a couple places, completely ignores dismissals.
+      </li>
+      <li>
+        <b>Rubrics on shortening</b> of the office are taken from
+        <a
+          href="http://dds.edu.ua/ua/component/abook/book/3-canon-law/11-sobor-lviv-1891-dodatok.html"
+          >The appendix to the decisions of Lviv synod of 1891</a
+        >
+        (the document's language is Iazychie (i think?? why???!!!); shortenings
+        are described in Appendix XXX, at page 392 of the text/359 of the pdf).
+        Here is a brief summary:
+        <ul>
+          <li>
+            Vespers: one out of 8 priestly prayers can be said, according to the
+            tone of the week.
+          </li>
+          <li>
+            Small Compline: on weekdays, one psalm is said, according to the day
+            of the week, and the doxology (Glory to God in the highest) is
+            omitted. On Sundays (Saturday night) psalms are omitted and only the
+            doxology is said. If a canon is prescribed, only 2 odes are said:
+            one out the 7 first odes, according to the day of the week, and the
+            9th.
+          </li>
+          <li>
             Midnight prayer: one out 3 stases of the kathisma is said, in order.
             On Sundays, only one ode of the canon is said, according to the tone
-            (ode 1 if the week is of the 1st tone, ode <i>n+1</i> for any tone <i>n>1</i>).
-        </li>
-        <li>
+            (ode 1 if the week is of the 1st tone, ode <i>n+1</i> for any tone
+            <i>n>1</i>).
+          </li>
+          <li>
             Matins: one out of two psalms of the royal office is said, in turns.
-            One out of 6 psalms of The Six Psalms is said, according to the day of the week (the 6th one is said on both Saturday and Sunday).
-            One out of 11 priestly prayers can be said, according to the Sunday Matins Gospel of the week.
-            Canons are said as at compline.
-        </li>
-        <li>
-            Hours: one out 3 psalms is said, according to the day of the week (the 3rd one is said on both Saturday and Sunday).
-        </li>
-      </ul>
-      Note, that there are no provisions to shorten kathismata or omit canons. There is still an option to do that in this
-      project, as it is often done in practice.<br>
-      Устав богослужінь (the 1980 update to the Dolnytsky Typicon) includes recommended shortenings for Matins too.
-  </li>
-  <li>
-      A honorable mention goes to the Basilian Molytvoslov (Vasylianka).
-      It was a great tool to propagate the Divine Praises in pre-internet times,
-      but let's try to live our tradition as if Vasylianka never existed.
-  </li>
-</ul>
-<h2>Inspiration</h2>
-<ul>
-    <li>
-        Ukrainian app for the same (but it's manually compiled): <a href="https://prayer-service.pp.ua/">МОЛИТВА ЦЕРКВИ</a>
-    </li>
-    <li>
-        Latin app that contain lots of versions of the Office.  <a href="https://www.divinumofficium.com/cgi-bin/horas/officium.pl">Divinum Officium</a>
-    </li>
-</ul>
-<h2>Chant resources</h2>
-This is not planned as a chant resource. There is a very comprehensive
-<a href="https://ugccmusic.com/music-resources"> resources page</a> for Galician and Kyivan chant maintained by Singcon conference.
-For chant in the Ruthenian (in a sense of Transcarpathian, not pre-1839 UGCC) chant tradition, there is
-<a href="https://mci.archpitt.org/MCI/index.html">The Metropolitan Cantor Institute</a>.<br>
-In this project, however, the tones of troparia, sticheras etc are indicated. If a tone is not indicated, it can be a mistake,
-please report it in private communication. While podoben tones are indicated, in most cases the stichera are not marked accordingly, so they require preliminary marking (if you do that, you are welcome to submit your re-markings here). Also, note that not all the melodies of podobens exist in Kyivan tradition: they are marked here because they reflect Greek practice that we did not inherit.
-</body>
+            One out of 6 psalms of The Six Psalms is said, according to the day
+            of the week (the 6th one is said on both Saturday and Sunday). One
+            out of 11 priestly prayers can be said, according to the Sunday
+            Matins Gospel of the week. Canons are said as at compline.
+          </li>
+          <li>
+            Hours: one out 3 psalms is said, according to the day of the week
+            (the 3rd one is said on both Saturday and Sunday).
+          </li>
+        </ul>
+        Note, that there are no provisions to shorten kathismata or omit canons.
+        There is still an option to do that in this project, as it is often done
+        in practice.<br />
+        Устав богослужінь (the 1980 update to the Dolnytsky Typicon) includes
+        recommended shortenings for Matins too.
+      </li>
+      <li>
+        A honorable mention goes to the Basilian Molytvoslov (Vasylianka). It
+        was a great tool to propagate the Divine Praises in pre-internet times,
+        but let's try to live our tradition as if Vasylianka never existed.
+      </li>
+    </ul>
+    <h2>Inspiration</h2>
+    <ul>
+      <li>
+        Ukrainian app for the same (but it's manually compiled):
+        <a href="https://prayer-service.pp.ua/">МОЛИТВА ЦЕРКВИ</a>
+      </li>
+      <li>
+        Latin app that contain lots of versions of the Office.
+        <a href="https://www.divinumofficium.com/cgi-bin/horas/officium.pl"
+          >Divinum Officium</a
+        >
+      </li>
+    </ul>
+    <h2>Chant resources</h2>
+    This is not planned as a chant resource. There is a very comprehensive
+    <a href="https://ugccmusic.com/music-resources"> resources page</a> for
+    Galician and Kyivan chant maintained by Singcon conference. For chant in the
+    Ruthenian (in a sense of Transcarpathian, not pre-1839 UGCC) chant
+    tradition, there is
+    <a href="https://mci.archpitt.org/MCI/index.html"
+      >The Metropolitan Cantor Institute</a
+    >.<br />
+    In this project, however, the tones of troparia, sticheras etc are
+    indicated. If a tone is not indicated, it can be a mistake, please report it
+    in private communication. While podoben tones are indicated, in most cases
+    the stichera are not marked accordingly, so they require preliminary marking
+    (if you do that, you are welcome to submit your re-markings here). Also,
+    note that not all the melodies of podobens exist in Kyivan tradition: they
+    are marked here because they reflect Greek practice that we did not inherit.
+  </body>
 </html>

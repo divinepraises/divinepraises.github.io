@@ -1,10 +1,6 @@
 {
   "note": "<div class=\"rubric\">There are two sets of texts for Royal Hours. We follow the tradition represented by Pochaiv Flowery Triodions, Lviv Horologions, modern Basilian editions and MCI.</div><br>",
-  "psalms": [
-    51,
-    108,
-    90
-  ],
+  "psalms": [51, 108, 90],
   "troparion": "<i>(Tone 2)</i> In the middle of the earth You brought about our salvation;* upon the Cross You stretched out Your most pure hands* to gather all the nations who sing to You:* O Lord, glory be to You.",
   "stichera": [
     "8",

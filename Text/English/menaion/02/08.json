@@ -1,13 +1,7 @@
 {
   "class": 5,
-  "name": [
-    "Theodore the General",
-    "Zechariah"
-  ],
-  "type": [
-    "great-martyr",
-    "prophet"
-  ],
+  "name": ["Theodore the General", "Zechariah"],
+  "type": ["great-martyr", "prophet"],
   "postfeast": "02//02",
   "troparia": [
     "<i>(Tone 4)</i> Recruited by the truth, passion-bearer Theodore,* you proved yourself a capable general for heaven’s King.* You equipped yourself wisely with the arms of faith* and conquered the legions of demons!* Because you showed yourself a victorious athlete, we ever bless you in faith!",

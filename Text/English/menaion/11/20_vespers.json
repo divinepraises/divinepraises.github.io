@@ -1,4 +1,4 @@
-  {
+{
   "ps140": [
     "1, Podoben “The joy of the heavenly ranks…”",
     "The candle-bearing virgins* brightly escort the ever-Virgin.* They are in spirit truly prophesying the future* because the Theotokos is the temple of God;* and with a virgin’s glory,** she is being led as a young child into the Temple.",
@@ -15,11 +15,7 @@
     "4",
     "Today the Theotokos, the Temple that is to contain God,* is being escorted into the Temple of the Lord,* and Zechariah receives her.* Today the Holy of Holies greatly rejoices,* and the choir of angels mystically celebrates this feast.* Let us also celebrate with them today* and cry out with Gabriel:* Rejoice, O Full of Grace, the Lord is with you,* and He grants us great mercy."
   ],
-  "readings": [
-    "Wisdom 3:1-9",
-    "Wisdom 5:15-6:3",
-    "Proverbs 2:1-9"
-  ],
+  "readings": ["Wisdom 3:1-9", "Wisdom 5:15-6:3", "Proverbs 2:1-9"],
   "aposticha": [
     "4",
     "You tamed bodily passions by great feats of fasting* and marked yourself by a virtuous life;* you missed heavenly Jerusalem with whole heart* and by the grace of God you entered the heavenly dwellings.",
@@ -30,7 +26,7 @@
     "Come all you people,* and let us praise the only-immaculate One* who was foretold by the prophets* and is being led into the Temple.* She was chosen from eternity to be the Mother;* and in time she was revealed as the Theotokos.* O Lord, by her prayers* grant us your peace and mercy."
   ],
   "aposticha_verses": [
-    "Let the faithful rejoice* with the praise of God in their mouth. <FONT COLOR=\"RED\">(cf. Ps. 149: 5-6)</FONT>",
-    "For a sun and shield is the Lord God,* He withholds no good thing from those who love Him. <FONT COLOR=\"RED\">(cf. Ps 83: 12)</FONT>"
+    "Let the faithful rejoice* with the praise of God in their mouth. <span class=\"redtext\">(cf. Ps. 149: 5-6)</span>",
+    "For a sun and shield is the Lord God,* He withholds no good thing from those who love Him. <span class=\"redtext\">(cf. Ps 83: 12)</span>"
   ]
 }

@@ -1,10 +1,6 @@
 {
   "note": "<div class=\"rubric\">There are two sets of texts for Royal Hours. We follow the tradition represented by Pochaiv Flowery Triodions, Lviv Horologions, modern Basilian editions and MCI. Where they differ, Basilian version is preferred.</div><br>",
-  "psalms": [
-    40,
-    68,
-    50
-  ],
+  "psalms": [40, 68, 50],
   "troparion": "<i>(Tone 6)</i> O Lord, the children of Israel have condemned You to death;* You the Life of the world.* Those who crossed the Red Sea because of the staff of Moses,* have nailed You to the wood of the cross;* those who tasted the honey from the rock,* have given You gall as food.* Yet You suffered willingly to deliver us from slavery to the enemy.* O Christ our God, glory to You!",
   "stichera": [
     "8",

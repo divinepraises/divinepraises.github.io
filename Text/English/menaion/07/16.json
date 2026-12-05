@@ -1,13 +1,7 @@
 {
   "class": 4,
-  "title": [
-    " and his ten disciples"
-  ],
-  "name": [
-    "Athenogenes"
-  ],
-  "type": [
-    "hieromartyr"
-  ],
+  "title": [" and his ten disciples"],
+  "name": ["Athenogenes"],
+  "type": ["hieromartyr"],
   "no_kathisma": true
 }

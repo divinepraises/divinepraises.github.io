@@ -1,20 +1,8 @@
 {
   "class": 5,
-  "title": [
-    " the Great",
-    ", Bishop of Myra",
-    ", priest"
-  ],
-  "name": [
-    "Joannicius",
-    "Nicander",
-    "Hermas"
-  ],
-  "type": [
-    "venerable",
-    "martyr",
-    ""
-  ],
+  "title": [" the Great", ", Bishop of Myra", ", priest"],
+  "name": ["Joannicius", "Nicander", "Hermas"],
+  "type": ["venerable", "martyr", ""],
   "troparia": [
     "<i>(Tone 4)</i> You fought like a brave soldier against the hostile flesh,* and you battled spiritual enemies by deep fasting.* You vanquished legions of devils by humility* and have shown yourself a great conqueror.* You received the power to heal from God.* O Joannicus, now beg Him to save our souls.",
     "<i>(Tone 1)</i> Your martyrs, O Lord,* by their passion acquired the crowns of incorruptibility from You, our God.* For possessing Your power, they overcame the torturers* and shattered the feeble insolence of demons.* By their supplications, save our souls!"
