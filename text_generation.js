@@ -22,6 +22,7 @@ export const TYL = data.tyl;
 export const st = data.saint;
 
 export const theotokionRefrain = data.theotokionRefrain;
+export const hirmosName = `<span class="rubric">${data.hirmosName}: </span>`;
 
 export const functionNames = data.functionNames;
 
