@@ -321,8 +321,8 @@ export const prayerOfTheHours = `${data.prayerOfTheHours}`;
 export const amen = `${data.amen}`;
 export const itIsTrulyRight = `${data.itIsTruly} ${data.moreHonorable}`;
 
-export const wePraise = data.wePraise;
-export const letUsBless = data.letUsBless;
+export const wePraise = `${cross} ${data.wePraise}`;
+export const letUsBless = `${cross} ${data.letUsBless}`;
 export const gloryGospel = data.gloryGospel;
 
 export async function lesserDoxology(hour, isLenten = false) {
