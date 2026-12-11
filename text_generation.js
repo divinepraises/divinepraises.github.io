@@ -22,6 +22,7 @@ export const TYL = data.tyl;
 export const st = data.saint;
 
 export const theotokionRefrain = data.theotokionRefrain;
+export const hirmosName = `<span class="rubric">${data.hirmosName}: </span>`;
 
 export const functionNames = data.functionNames;
 
@@ -321,8 +322,8 @@ export const prayerOfTheHours = `${data.prayerOfTheHours}`;
 export const amen = `${data.amen}`;
 export const itIsTrulyRight = `${data.itIsTruly} ${data.moreHonorable}`;
 
-export const wePraise = data.wePraise;
-export const letUsBless = data.letUsBless;
+export const wePraise = `${cross} ${data.wePraise}`;
+export const letUsBless = `${cross} ${data.letUsBless}`;
 export const gloryGospel = data.gloryGospel;
 
 export async function lesserDoxology(hour, isLenten = false) {

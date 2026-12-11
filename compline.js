@@ -1,5 +1,4 @@
 import {
-  theotokionRefrain,
   letUsBless,
   wePraise,
   cross,
@@ -20,6 +19,7 @@ import {
   amen,
   endingBlockMinor,
   StEphremPrayer,
+  hirmosName
 } from "./text_generation.js";
 import {
   replaceCapsWords,
@@ -1098,7 +1098,7 @@ export function constructMenaionCanon(canonData, full, dayOfWeek) {
 
     i = 0;
     while (i < hirmRep) {
-      canon += `<b>${ode["hirmos"]}</b><br><br>`;
+      canon += `${hirmosName} ${ode["hirmos"]}<br><br>`;
       i += 1;
     }
 
@@ -1159,7 +1159,7 @@ export function constructMenaionCanon(canonData, full, dayOfWeek) {
     }
     if (matinslike && ode_n === "8") canon += `<i>${wePraise}</i><br><br>`;
     if (matinslike)
-      canon += `<b>${ode["katavasia"] ?? ode["hirmos"]}</b><br><br>`;
+      canon += `${hirmosName} ${ode["katavasia"] ?? ode["hirmos"]}<br><br>`;
   }
   return [canon, matinslike];
 }
@@ -1245,8 +1245,8 @@ async function constructCanon(dayOfWeek, glas, full, refrain, dateAddress) {
     var n_trop = ode.length - 1;
     for (const [index, tropar] of ode.slice(1).entries()) {
       if (index === 0) {
-        // irmos
-        canon += `<b>${tropar}</b><br><br>`;
+        // hirmos
+        canon += `${hirmosName} ${tropar}<br><br>`;
       } else if (index === n_trop - 2) {
         // penultimate: glory
         canon += `<i>${glory}</i><br><br>` + tropar + "<br><br>";
