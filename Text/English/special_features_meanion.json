@@ -17,27 +17,19 @@
   },
   {
     "date": "12-20",
-    "description": "Switch to the short scheme of Kathismas for the festive season (2 at daily matins, no Polyeleos on Sundays, variable Kathisma at Vespers)."
+    "description": "Switch to the short scheme of <b>Kathismas</b>: 2 at daily matins, no Polyeleos on Sundays, variable Kathisma at Vespers."
   },
   {
     "date": "12-19",
-    "description": "Compline: after the indicated date, the canons are special canons inspired by Holy Week."
+    "description": "<b>Compline:</b> after the indicated date, the canons are special canons inspired by Holy Week."
   },
   {
     "date": "12-23",
-    "description": "Compline: special canons through the indicated date, inclusive. After this, no canons for a while."
+    "description": "<b>Compline:</b> special canons through the indicated date, inclusive. After this, no canons for a while."
   },
   {
     "date": "12-24",
-    "description": "1–9 Hours: Royal Hours (if the date falls on a weekend, they are transferred to the preceding Friday)."
-  },
-  {
-    "date": "12-24",
-    "description": "Vespers with multiple prophecies. If the date does not fall on a weekend, the Liturgy of St. Basil is joined to Vespers."
-  },
-  {
-    "date": "12-24",
-    "description": "Great Compline with Lytia."
+    "description": "<b>1–9 Hours:</b> Royal Hours (on the last weekday before this date inclusive).<br><b>Vespers</b> with multiple prophecies. If on a weekday, the Liturgy of St. Basil is joined to Vespers.<br><b>Compline:</b> Great Compline with Lytia."
   },
   {
     "date": "12-25",
@@ -45,19 +37,11 @@
   },
   {
     "date": "01-05",
-    "description": "1–9 Hours: Royal Hours (if the date falls on a weekend, they are transferred to the preceding Friday)."
-  },
-  {
-    "date": "01-05",
-    "description": "Vespers with multiple prophecies, and with the great blessing of the water. If the date does not fall on a weekend, the Liturgy of St. Basil is joined to Vespers."
-  },
-  {
-    "date": "01-05",
-    "description": "Great Compline with Lytia."
+    "description": "<b>1–9 Hours:</b> Royal Hours (on the last weekday before this date inclusive).<br><b>Vespers</b> with multiple prophecies and the great blessing of water. If on a weekday, the Liturgy of St. Basil is joined to Vespers.<br><b>Compline:</b> Great Compline with Lytia."
   },
   {
     "date": "01-15",
-    "description": "Switch to the long scheme of Kathismas (3 at daily matins, Polyeleos on all Sundays, Kathisma 18 at daily Vespers) if this date is before the Sunday of the Publican and Pharisee."
+    "description": "Switch to the long scheme of <b>Kathismas</b>: 3 at daily matins, Polyeleos on all Sundays, Kathisma 18 at daily Vespers (if this date is before the Sunday of the Publican and Pharisee)."
   },
   {
     "date": "03-24",
