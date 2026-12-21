@@ -1455,7 +1455,10 @@ async function selectKondak(
         `;
   }
 
-  if (dayData["class"] === 12) return dayData["kontakia"][0];
+  if (dayData["class"] === 12) {
+    if (Array.isArray(dayData["kontakia"])) return dayData["kontakia"][0];
+    else return dayData["kontakia"];
+  }
 
   if (
     dayData["class"] === 10 &&
