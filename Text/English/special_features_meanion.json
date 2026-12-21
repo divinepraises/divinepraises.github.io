@@ -21,11 +21,11 @@
   },
   {
     "date": "12-19",
-    "description": "<b>Compline:</b> after the indicated date, the canons are special canons inspired by Holy Week."
+    "description": "<b>Compline:</b> after Dec 19, the canons are special canons inspired by Holy Week."
   },
   {
     "date": "12-23",
-    "description": "<b>Compline:</b> special canons through the indicated date, inclusive. After this, no canons for a while."
+    "description": "<b>Compline:</b> special canons through Dec 23, inclusive. Then, no canons until Jan 1."
   },
   {
     "date": "12-24",
@@ -36,12 +36,20 @@
     "description": "End of the Nativity fast."
   },
   {
+    "date": "01-01",
+    "description": "<b>Compline:</b> after Jan 1, the canons are special canons inspired by Holy Week <i>(not all are added here yet).</i>"
+  },
+  {
+    "date": "01-04",
+    "description": "<b>Compline:</b> special canons through Jan 4, inclusive. Then, no canons until Jan 15."
+  },
+  {
     "date": "01-05",
     "description": "<b>1–9 Hours:</b> Royal Hours (on the last weekday before this date inclusive).<br><b>Vespers</b> with multiple prophecies and the great blessing of water. If on a weekday, the Liturgy of St. Basil is joined to Vespers.<br><b>Compline:</b> Great Compline with Lytia."
   },
   {
     "date": "01-15",
-    "description": "Switch to the long scheme of <b>Kathismas</b>: 3 at daily matins, Polyeleos on all Sundays, Kathisma 18 at daily Vespers (if this date is before the Sunday of the Publican and Pharisee)."
+    "description": "Switch to the long scheme of <b>Kathismas</b>: 3 at daily matins, Polyeleos on all Sundays, Kathisma 18 at daily Vespers (if this date is before the Sunday of the Publican and Pharisee).<br><b>Compline:</b> Octoechos canons are back."
   },
   {
     "date": "03-24",
