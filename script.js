@@ -73,10 +73,11 @@ async function loadUpcomingEvents(today, rangeDays = 14) {
       // Menaion check
       for (const event of menaionEvents) {
         const [em, ed] = event.date.split("-").map(Number);
+
         if (em === month && ed === day) {
           results.push({
             dateObj: d,
-            displayDate: `${ed}/${em}`,
+            displayDate: `${String(ed).padStart(2, "0")}/${String(em).padStart(2, "0")}`,
             description: event.description,
           });
         }
@@ -98,10 +99,10 @@ async function loadUpcomingEvents(today, rangeDays = 14) {
       }
     }
 
-    // sort
+    // Sort by date
     results.sort((a, b) => a.dateObj - b.dateObj);
 
-    // group (your existing logic)
+    // Group events by description
     const groupedEvents = {};
 
     results.forEach((event) => {
@@ -111,30 +112,105 @@ async function loadUpcomingEvents(today, rangeDays = 14) {
         groupedEvents[key] = {
           description: event.description,
           dates: [],
+          firstDate: event.dateObj,
         };
       }
 
       groupedEvents[key].dates.push(event.displayDate);
     });
 
-    // render
+    // Convert to array, preserving chronological order
+    const events = Object.values(groupedEvents).sort(
+      (a, b) => a.firstDate - b.firstDate,
+    );
+
     const container = document.getElementById("events-list");
 
-    if (results.length === 0) {
+    if (events.length === 0) {
       container.innerHTML = "<p>No special features.</p>";
       return;
     }
 
-    container.innerHTML = Object.values(groupedEvents)
-      .map(
-        (event) => `
-            <div class="event-card" style="padding: 2px; font-size: 0.9rem; border: 1px solid var(--redtext); margin-right: 1rem; margin-bottom: 1rem">
-                <p><strong>Date(s):</strong> ${event.dates.join(", ")}</p>
-                <p>${event.description}</p>
+    // Carousel state
+    let currentIndex = 0;
+
+    function renderEvent() {
+      const event = events[currentIndex];
+
+      container.innerHTML = `
+        <div class="events-carousel">
+
+          <div class="events-carousel-header">
+            <span>${currentIndex + 1}/${events.length}</span>
+
+            <div class="events-carousel-controls">
+              <button
+                class="events-prev"
+                aria-label="Previous event"
+                ${currentIndex === 0 ? "disabled" : ""}
+              >&#8249;</button>
+
+              <button
+                class="events-next"
+                aria-label="Next event"
+                ${currentIndex === events.length - 1 ? "disabled" : ""}
+              >&#8250;</button>
             </div>
-        `,
-      )
-      .join("");
+          </div>
+
+          <div class="event-card">
+            <p><strong>Date(s):</strong> ${event.dates.join(", ")}</p>
+            <p>${event.description}</p>
+          </div>
+
+        </div>
+      `;
+
+      container.querySelector(".events-prev").addEventListener("click", () => {
+        showEvent(currentIndex - 1);
+      });
+
+      container.querySelector(".events-next").addEventListener("click", () => {
+        showEvent(currentIndex + 1);
+      });
+    }
+
+    function showEvent(index) {
+      if (index < 0 || index >= events.length) return;
+
+      currentIndex = index;
+      renderEvent();
+    }
+
+    // Swipe support
+    let touchStartX = 0;
+
+    container.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true },
+    );
+
+    container.addEventListener(
+      "touchend",
+      (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const difference = touchStartX - touchEndX;
+
+        if (Math.abs(difference) < 50) return;
+
+        if (difference > 0) {
+          showEvent(currentIndex + 1); // Swipe left: next
+        } else {
+          showEvent(currentIndex - 1); // Swipe right: previous
+        }
+      },
+      { passive: true },
+    );
+
+    renderEvent();
   } catch (error) {
     console.error("Error loading special features:", error);
     document.getElementById("events-list").textContent =
@@ -293,10 +369,12 @@ export async function showMenaionDate(
       else feastName = `, <i>${forefeast} ${feast["name"]}</i>`;
     }
     if ("postfeast" in dayData) {
-      if (!(
-        mm === "02" &&
-        cancelPostfeastHypapante(dd, season, seasonWeek, dayOfWeek)
-      )) {
+      if (
+        !(
+          mm === "02" &&
+          cancelPostfeastHypapante(dd, season, seasonWeek, dayOfWeek)
+        )
+      ) {
         let feast = await getData(
           `${address}\\menaion\\${dayData["postfeast"]}.json`,
         );
