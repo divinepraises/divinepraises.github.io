@@ -1,0 +1,50 @@
+{
+  "refrain": "Glory be to You, our God, glory be to You!",
+  "comment": "Three-ode in Tone 2.<br>It is modeled on the Holy Monday and Holy Tuesday Three-odes and has acrostics: \"To Monday\" and \"To Tuesday\".<br>(For this canon, choosing to 'Shorten the canon' above will remove only the repetitions. All the constituent parts will remain.)<br><br>",
+  "troparia_number": 6,
+  "repeat_hirmi": 2,
+  "matinslike": true,
+  "odes": [
+    {
+      "ode": "1",
+      "hirmos": "Let us sing to the Lord* Who drained impassible and tumultuous sea by His divine order,* and taught Israel to pass through it on foot,* for gloriously has He been glorified.",
+      "troparia": [
+        [
+          "The condescension of the Creator is beyond words, as He first shone forth from the Virgin, illuminating the world. Christ now works yet another mystery Himself, coming to the Jordan for the mystical regeneration of the dwellers of the earth.",
+          "Ministering to an awe-inspiring act, the Forerunner now forecomes to the Jordan as the herald of the Word, enriching impoverished Adam with divinity; for Christ comes to grant riches of the Spirit through the gift of baptism."
+        ]
+      ]
+    },
+    {
+      "ode": "8",
+      "hirmos": "The fire, kindled beyond measure and unrestrained,* was driven back by the bodies of the pious Youths, as pure as their souls.* And when the ever-living flame was quenched,* a never-ceasing canticle was raised:* O all you works of the Lord, hymn the Lord* and supremely exalt Him throughout all ages!",
+      "troparia": [
+        [
+          "“You shall be My chosen vessels, if the seal of My gift is impressed upon you, shining with three-luminous baptismal light,” says Christ to those in the topor of slothfulness: “For in it I shall grant the way of salvation, and shall give the life of freedom to all.”",
+          "“What is happening now is contrary to the order of nature; for being lower, I require Your blessing, as my better. Therefore, I am afraid to touch Your head”, the forerunner cried to the Deliverer, “for it is not fitting that fire should approach hay; but do enlighten me, Your servant!”"
+        ],
+        [
+          "Let us cast away the soul's sleep of slothfulness, and with vigilant hearts cry out to the One who comes to clean souls in the streams: O all you works of the Lord, bless the Lord.",
+          "May the act of soul be sufficient in the sight of the Most high, so we may appear as doubly radiant before the Master who cleans all in the divine streams.",
+          "Let us adorn our talent with a word of action, and, in double deeds, bring it, as servants, to the Master Who is to be baptized for the regeneration of souls."
+        ]
+      ],
+      "katavasia": "The three holy children were not obedient* to the decree of the tyrant;* and, cast into the furnace, they confessed God, singing:* O, all you works of the Lord, bless the Lord."
+    },
+    {
+      "ode": "9",
+      "hirmos": "You have magnified, O Christ, the Godbearer who bore You:* from her, O our Creator, You took a body sharing passions similar to ours,* and delivered us from all our transgressions.* Wherefore with all generations we call her blessed and we magnify You.<br><span class=\"rubric\">(inclination)</span>",
+      "troparia": [
+        [
+          "Having cast away all the impurity of the passions, let us worthily receive the image of the divine baptism with our minds, as the Creator comes to grant the mystical cleansing by being baptized in the streams, and show the new redemption to all.",
+          "Beholding Christ humbling Himself of His own will even to assuming the image of a servant, let us now humble ourselves under His mighty hand, elevated in spirit, so that we may venerate Him with pure deeds."
+        ],
+        [
+          "Having put aside the darkness of sin, let us show ourselves pure to the Master Who cleanses all with divine streams.",
+          "Come, let us approach Christ Who comes to be baptized in the River Jordan, having cleansed ourselves with the streams of tears."
+        ]
+      ],
+      "katavasia": "You contained within your womb* the God whom nothing can contain,* and have brought forth joy to the world,* wherefore we sing your praises, O Virgin Godbearer.<br><span class=\"rubric\">(inclination)</span>"
+    }
+  ]
+}
