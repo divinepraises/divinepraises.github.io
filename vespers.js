@@ -1320,7 +1320,7 @@ async function loadTextEnding(
     season === "Forelent" && seasonWeek === 3 && dayOfWeek > 3;
   const isPentecostMonday =
     vespersTriodionData && "kneeling_prayers" in vespersTriodionData;
-  if (isLenten || isSemiLenten) {
+  if ((isLenten || isSemiLenten) && !isLytia) {
     document.getElementById("ektenia_augmented_or_ps33").innerHTML =
       await makeLentenEnding(
         priest,
