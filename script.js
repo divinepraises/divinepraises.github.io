@@ -271,6 +271,29 @@ export async function specialSunday(month, day) {
   }
 }
 
+export function resolveHypapanteDepartedClash(dateAddress, season, seasonWeek, dayOfWeek) {
+  // Hypapante on the Saturday of the dead cancels triodion, and the Sat is moved (p246)
+  if (
+    dateAddress === "02\\02" &&
+    season === "Forelent" &&
+    seasonWeek === 2 &&
+    dayOfWeek === 6
+  ) {
+    season = "PostPentecost";
+    seasonWeek = 50;
+  }
+  // ... the Sat is moved to a previous Saturday (p246) or it can be next Thursday
+  if (
+    dateAddress === "01\\26" &&
+    season === "Forelent" &&
+    seasonWeek === 1 &&
+    dayOfWeek === 6
+  ) {
+    seasonWeek = 2;
+  }
+  return [season, seasonWeek];
+}
+
 export async function showMenaionDate(
   yyyy,
   mm,
@@ -292,6 +315,8 @@ export async function showMenaionDate(
   var specialName = "";
   var note = "";
   var specialClass = 4;
+  [season, seasonWeek] = resolveHypapanteDepartedClash(dateAddress, season, seasonWeek, dayOfWeek);
+  
   if (new Date(`${yyyy}-${mm}-${dd}`).getUTCDay() === 0) {
     const specialSundayName = await specialSunday(mm, dd);
     if (specialSundayName != undefined) {

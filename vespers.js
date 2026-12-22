@@ -36,6 +36,7 @@ import {
   specialSunday,
   dayTransfer,
   isTriodionFeastAfterPentecost,
+  resolveHypapanteDepartedClash,
 } from "./script.js";
 var address = `Text\\English`;
 
@@ -67,6 +68,7 @@ export async function enhanceVespers(priest, full, date) {
   var vespersMenaionData = await getData(
     `${address}\\menaion\\${dateAddress}_vespers.json`,
   );
+  // Hypapante postfeast of movable length
   if (
     "postfeast" in dayData &&
     dayData["postfeast"] === "02//02" &&
@@ -101,6 +103,12 @@ export async function enhanceVespers(priest, full, date) {
     vespersMenaionData["aposticha_verses"] =
       vespersMenaionDataFeast["aposticha_verses"];
   }
+  [season, seasonWeek] = resolveHypapanteDepartedClash(
+    dateAddress,
+    season,
+    seasonWeek,
+    dayOfWeek,
+  );
 
   const isStBasil =
     dateAddress === "12\\25" ||
@@ -930,6 +938,12 @@ async function loadTextBeginning(
     (vespersTriodionData != undefined &&
       ("readings" in vespersTriodionData || "gospel" in vespersTriodionData))
   ) {
+    if (dayData["class"] === 11 && season === "Forelent" && dayOfWeek > 0 && vespersTriodionData != undefined) {
+      // the triodion readings not said at Great vespersm but for Fri they are moved to the small vespers (dol 247)
+      delete vespersTriodionData["readings"];
+      delete vespersTriodionData["second_prokimenon"];
+    }
+
     document.getElementById("readings_selector").innerHTML = `
           <label><input type="radio" name="readingsChoice" value="show"> Show the insert with full readings.</label><br>
           <label><input type="radio" name="readingsChoice" value="hide" checked> Hide the insert with full readings.</label>
@@ -1312,7 +1326,7 @@ async function loadTextEnding(
     season === "Forelent" && seasonWeek === 3 && dayOfWeek > 3;
   const isPentecostMonday =
     vespersTriodionData && "kneeling_prayers" in vespersTriodionData;
-  if (isLenten || isSemiLenten) {
+  if ((isLenten || isSemiLenten) && !isLytia) {
     document.getElementById("ektenia_augmented_or_ps33").innerHTML =
       await makeLentenEnding(
         priest,
@@ -1730,7 +1744,7 @@ async function makeLentenEnding(
   // 2) 3-prostration Ephrem and half conclusion (Sun evenings - Dol p381)
   // 3) 3-prostration Ephrem and full conclusion (feasts - p267)
   // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284)
-  // 5) no Ephrem and full conclusion (forelent Thu and Sat p377)
+  // 5) no Ephrem (or prostrations) and full conclusion (forelent Thu and Sat p377)
   const noEphrem =
     (season === "Forelent" &&
       seasonWeek === 3 &&
@@ -1767,7 +1781,8 @@ async function makeLentenEnding(
       text = `${LHM} <span class="redtext">(40)</span><br>${gloryAndNow}<br><br>${text}`;
     }
   }
-  text += StEphremPrayer(priest, smallEphrem, noEphrem);
+  if (!(noEphrem && season === "Forelent"))
+    text += StEphremPrayer(priest, smallEphrem, noEphrem);
   if (noConclusion) return text;
   return (
     text +
@@ -2757,10 +2772,12 @@ export async function makeAposticha(
                 <i>${apostVerses[1]}</i><br><br>
                 ${apostOcto[2]}<br><br>
                 `;
-      if (!(
-        "aposticha" in vespersMenaionData ||
-        "additional_aposticha" in vespersMenaionData
-      )) {
+      if (
+        !(
+          "aposticha" in vespersMenaionData ||
+          "additional_aposticha" in vespersMenaionData
+        )
+      ) {
         // see triodion p 205 of pdf (ca of the book) on what to get for presanctified on Fri
         // (muchenychen - because other 3 are used at ps140, and, at glory, mertven)
         // Dol p404 agrees.

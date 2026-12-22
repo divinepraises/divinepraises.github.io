@@ -369,3 +369,8 @@ export async function getCommonTextArray(textType, dayData) {
   if (!Array.isArray(ret)) ret = [ret];
   return ret;
 }
+
+export function getTextIfArray(textOrArray) {
+  if (Array.isArray(textOrArray)) return textOrArray[0];
+  else return textOrArray;
+}

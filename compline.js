@@ -19,7 +19,7 @@ import {
   amen,
   endingBlockMinor,
   StEphremPrayer,
-  hirmosName
+  hirmosName,
 } from "./text_generation.js";
 import {
   replaceCapsWords,
@@ -32,6 +32,7 @@ import {
   isImpotrantTriodionDay,
   dayTransfer,
   isTriodionFeastAfterPentecost,
+  resolveHypapanteDepartedClash,
 } from "./script.js";
 import { vespersEnding } from "./vespers.js";
 import { EasterHour } from "./minor_hour.js";
@@ -77,6 +78,12 @@ export async function enhanceCompline(priest, full, date) {
   ) {
     delete dayData["postfeast"];
   }
+  [season, seasonWeek] = resolveHypapanteDepartedClash(
+    dateAddress,
+    season,
+    seasonWeek,
+    dayOfWeek,
+  );
 
   let transfer = dayTransfer(season, seasonWeek, dayOfWeek, dd, mm);
   if (transfer) {
@@ -245,7 +252,8 @@ export async function enhanceCompline(priest, full, date) {
       !("no_kathisma" in dayData)) ||
     (season === "Forelent" &&
       seasonWeek === 3 &&
-      (dayOfWeek === 3 || dayOfWeek === 5))
+      (dayOfWeek === 3 || dayOfWeek === 5) &&
+      dayData["class"] < 11)
   ) {
     greatComplineBeginning(
       full,
