@@ -700,7 +700,7 @@ async function loadTextBeginning(
         (await getData(`${address}\\triodion\\EasterWeek\\00_hour.json`))[
           "troparion"
         ] + ` <span class="redtext">(3)</span>`;
-      text += `<a id="#come_let_us">${paschalTroparion}<br><br></a>`;
+      text += `<span id="come_let_us">${paschalTroparion}<br><br></span>`;
     } else if (
       "after_hour_elements" in vespersMenaionData &&
       "crossDismissal" in dayData
