@@ -938,7 +938,12 @@ async function loadTextBeginning(
     (vespersTriodionData != undefined &&
       ("readings" in vespersTriodionData || "gospel" in vespersTriodionData))
   ) {
-    if (dayData["class"] === 11 && season === "Forelent" && dayOfWeek > 0 && vespersTriodionData != undefined) {
+    if (
+      dayData["class"] === 11 &&
+      season === "Forelent" &&
+      dayOfWeek > 0 &&
+      vespersTriodionData != undefined
+    ) {
       // the triodion readings not said at Great vespersm but for Fri they are moved to the small vespers (dol 247)
       delete vespersTriodionData["readings"];
       delete vespersTriodionData["second_prokimenon"];
@@ -1743,18 +1748,21 @@ async function makeLentenEnding(
   // 1) full Ephrem and full conclusion (all cases except following)
   // 2) 3-prostration Ephrem and half conclusion (Sun evenings - Dol p381)
   // 3) 3-prostration Ephrem and full conclusion (feasts - p267)
-  // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284)
+  // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284, forefeast on Wed/Fri of forelent 242)
   // 5) no Ephrem (or prostrations) and full conclusion (forelent Thu and Sat p377)
   const noEphrem =
     (season === "Forelent" &&
       seasonWeek === 3 &&
-      (dayOfWeek === 4 || dayOfWeek === 6)) ||
+      (dayOfWeek === 4 || dayOfWeek === 6 || "forefeast" in dayData)) ||
     (season === "Lent" && dayOfWeek === 6) ||
     dayClass >= 8;
   const smallEphrem =
     (season === "Lent" || season === "HolyWeek") && dayOfWeek === 1;
   const noConclusion =
-    (season === "Lent" && dayOfWeek === 6) || dayOfWeek === 1 || dayClass >= 11;
+    (season === "Lent" && dayOfWeek === 6) ||
+    dayOfWeek === 1 ||
+    dayClass >= 11 ||
+    (season === "Forelent" && "forefeast" in dayData);
 
   var text = "";
   if ((!noEphrem && !smallEphrem) || (dayOfWeek === 1 && dayClass < 8)) {
@@ -1781,7 +1789,9 @@ async function makeLentenEnding(
       text = `${LHM} <span class="redtext">(40)</span><br>${gloryAndNow}<br><br>${text}`;
     }
   }
-  if (!(noEphrem && season === "Forelent"))
+  if (
+    !(noEphrem && season === "Forelent" && (dayOfWeek === 4 || dayOfWeek === 6))
+  )
     text += StEphremPrayer(priest, smallEphrem, noEphrem);
   if (noConclusion) return text;
   return (
@@ -1804,7 +1814,12 @@ export async function makeTroparia(
   specialSundayName,
   isLenten,
 ) {
-  if (isLenten && dayOfWeek < 6 && !("no_kathisma" in dayData)) {
+  if (
+    isLenten &&
+    dayOfWeek < 6 &&
+    !("no_kathisma" in dayData) &&
+    !("forefeast" in dayData && season === "Forelent")
+  ) {
     const lentenTrop = (
       await getData(`${address}\\horologion\\lenten_vespers.json`)
     )["troparia"];
