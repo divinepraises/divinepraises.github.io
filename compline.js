@@ -32,6 +32,7 @@ import {
   isImpotrantTriodionDay,
   dayTransfer,
   isTriodionFeastAfterPentecost,
+  resolveHypapanteDepartedClash
 } from "./script.js";
 import { vespersEnding } from "./vespers.js";
 import { EasterHour } from "./minor_hour.js";
@@ -77,6 +78,7 @@ export async function enhanceCompline(priest, full, date) {
   ) {
     delete dayData["postfeast"];
   }
+  [season, seasonWeek] = resolveHypapanteDepartedClash(dateAddress, season, seasonWeek, dayOfWeek);
 
   let transfer = dayTransfer(season, seasonWeek, dayOfWeek, dd, mm);
   if (transfer) {

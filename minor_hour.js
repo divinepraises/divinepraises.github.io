@@ -32,6 +32,7 @@ import {
   isImpotrantTriodionDay,
   dayTransfer,
   isTriodionFeastAfterPentecost,
+  resolveHypapanteDepartedClash
 } from "./script.js";
 import { arrangeProkimenon, frameReadings } from "./vespers.js";
 
@@ -113,6 +114,8 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     );
     return;
   }
+  [season, seasonWeek] = resolveHypapanteDepartedClash(dateAddress, season, seasonWeek, dayOfWeek);
+
 
   var numOhHour = hour.charAt(0);
 
