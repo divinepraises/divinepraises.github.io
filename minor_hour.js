@@ -357,8 +357,11 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     document.getElementById("st_ephrem").innerHTML = "";
   }
 
+  let verseHead = `Verse`;
+  if (hour === "1hour") verseHead += "s";
+  verseHead =  `<div class="subhead">${verseHead}</div><br>`;
   if (hour === "1hour" && isLenten && dayData["class"] < 8) {
-    document.getElementById("chapter").innerHTML = replaceCapsWords(
+    document.getElementById("chapter").innerHTML = verseHead + replaceCapsWords(
       hourData["chapter"],
       {
         TWICE: ` <span class="redtext">(2)</span> `,
@@ -366,7 +369,7 @@ export async function enhanceMinorHour(hour, priest, full, date) {
       },
     );
   } else {
-    document.getElementById("chapter").innerHTML = replaceCapsWords(
+    document.getElementById("chapter").innerHTML = verseHead + replaceCapsWords(
       hourData["chapter"],
       { TWICE: "", THRICE: "" },
     );
