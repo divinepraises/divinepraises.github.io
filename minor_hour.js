@@ -32,7 +32,7 @@ import {
   isImpotrantTriodionDay,
   dayTransfer,
   isTriodionFeastAfterPentecost,
-  resolveHypapanteDepartedClash
+  resolveHypapanteDepartedClash,
 } from "./script.js";
 import { arrangeProkimenon, frameReadings } from "./vespers.js";
 
@@ -114,8 +114,12 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     );
     return;
   }
-  [season, seasonWeek] = resolveHypapanteDepartedClash(dateAddress, season, seasonWeek, dayOfWeek);
-
+  [season, seasonWeek] = resolveHypapanteDepartedClash(
+    dateAddress,
+    season,
+    seasonWeek,
+    dayOfWeek,
+  );
 
   var numOhHour = hour.charAt(0);
 
@@ -191,7 +195,6 @@ export async function enhanceMinorHour(hour, priest, full, date) {
   const psalmPaths = psalmNums.map((n) => `${address}\\psalms\\${n}.txt`);
   var dayData;
   try {
-    var err = "";
     dayData = await getData(`${address}\\menaion\\${dateAddress}.json`);
   } catch (error) {
     console.log("No data for the day! Using the weekday troparia.");
@@ -298,7 +301,9 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     dayData,
     specialDayData,
     dayTriodionData,
-    isLenten && dayData["class"] < 8,
+    isLenten &&
+      dayData["class"] < 8 &&
+      !(season === "Forelent" && "forefeast" in dayData),
   ).then((tropar) => {
     document.getElementById("troparia").innerHTML = tropar;
   });
@@ -306,7 +311,8 @@ export async function enhanceMinorHour(hour, priest, full, date) {
   if (
     isLenten &&
     dayData["class"] < 8 &&
-    !(dayTriodionData != undefined && "kontakia" in dayTriodionData)
+    !(dayTriodionData != undefined && "kontakia" in dayTriodionData) &&
+    !(season === "Forelent" && "forefeast" in dayData)
   )
     document.getElementById("kontakia_header").innerHTML =
       `<div class="subhead">Lenten troparia</div>`;
@@ -324,13 +330,19 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     dayData,
     specialDayData,
     dayTriodionData,
-    isLenten && dayData["class"] < 8,
+    isLenten &&
+      dayData["class"] < 8 &&
+      !(season === "Forelent" && "forefeast" in dayData),
   ).then((kondak) => {
     document.getElementById("kontakia").innerHTML = kondak;
   });
 
   var theotokionRubric = "";
-  if (isLenten && dayData["class"] < 8)
+  if (
+    isLenten &&
+    dayData["class"] < 8 &&
+    !(season === "Forelent" && "forefeast" in dayData)
+  )
     theotokionRubric = `<div class="rubric">${cross} During the theotokion, three bows are made.</div>`;
   document.getElementById("theotokion").innerHTML =
     theotokionRubric + hourData["theotokion"];
@@ -358,19 +370,22 @@ export async function enhanceMinorHour(hour, priest, full, date) {
   }
 
   let verseHead = `<div class="subhead">${hourData["chapter_header"]}</div><br>`;
-  if (hour === "1hour" && isLenten && dayData["class"] < 8) {
-    document.getElementById("chapter").innerHTML = verseHead + replaceCapsWords(
-      hourData["chapter"],
-      {
+  if (
+    hour === "1hour" &&
+    isLenten &&
+    dayData["class"] < 8 &&
+    !(season === "Forelent" && "forefeast" in dayData)
+  ) {
+    document.getElementById("chapter").innerHTML =
+      verseHead +
+      replaceCapsWords(hourData["chapter"], {
         TWICE: ` <span class="redtext">(2)</span> `,
         THRICE: ` <span class="redtext">(3)</span> `,
-      },
-    );
+      });
   } else {
-    document.getElementById("chapter").innerHTML = verseHead + replaceCapsWords(
-      hourData["chapter"],
-      { TWICE: "", THRICE: "" },
-    );
+    document.getElementById("chapter").innerHTML =
+      verseHead +
+      replaceCapsWords(hourData["chapter"], { TWICE: "", THRICE: "" });
   }
 
   document.getElementById("prayer").innerHTML = hourData["prayer"];
