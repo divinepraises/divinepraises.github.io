@@ -18,6 +18,7 @@ import {
   endingBlockMinor,
   amen,
   getCommonTextArray,
+  getTextIfArray,
 } from "./text_generation.js";
 import {
   readFromAddress,
@@ -1378,7 +1379,7 @@ async function selectKondak(
   if (specialDayData != undefined && prePostFeast === "") {
     if (dayData["class"] < 8 || hour === "1hour" || hour === "6hour")
       return specialDayData["kontakia"];
-    return dayData["kontakia"];
+    return getTextIfArray(dayData["kontakia"]);
   } else if (
     specialDayData != undefined &&
     specialDayData["label"] === "after_nativity"
@@ -1387,7 +1388,7 @@ async function selectKondak(
     if ((hour === "1hour" || hour === "6hour") && dayOfWeek === 0)
       return prePostFeastKontakion;
     else if ((hour === "1hour" || hour === "6hour") && dayOfWeek === 1)
-      return dayData["kontakia"][0];
+      return getTextIfArray(dayData["kontakia"]);
     return specialDayData["kontakia"];
   } else if (specialDayData != undefined) {
     if (hour === "1hour" || hour === "6hour") return specialDayData["kontakia"];
@@ -1398,7 +1399,7 @@ async function selectKondak(
     if (hour === "1hour" || hour === "6hour") {
       return dayTriodionData["kontakia"];
     } else {
-      return dayData["kontakia"];
+      return getTextIfArray(dayData["kontakia"]);
     }
   } else if (
     dayTriodionData != undefined &&
@@ -1407,6 +1408,12 @@ async function selectKondak(
     "kontakia" in dayTriodionData
   ) {
     // Sun of Triod + feast
+    if (dayData["class"] === 11 && season === "Forelent") {
+      // Feb 2 on a pre-Lent Sunday
+      if (hour === "1hour" || hour === "6hour")
+        return getTextIfArray(dayData["kontakia"]);
+      else return getTextIfArray(dayTriodionData["kontakia"]);
+    }
     if (hour === "1hour" || hour === "9hour") {
       const sundayKond = await getData(
         `${address}\\octoechos\\sunday_troparia_kontakia.json`,
@@ -1414,10 +1421,7 @@ async function selectKondak(
       return sundayKond["kontakia"][glas];
     }
     if (hour === "3hour") return dayTriodionData["kontakia"];
-    if (hour === "6hour") {
-      if (Array.isArray(dayData["kontakia"])) return dayData["kontakia"][0];
-      else return dayData["kontakia"];
-    }
+    if (hour === "6hour") return getTextIfArray(dayData["kontakia"]);
   } else if (
     dayTriodionData != undefined &&
     dayOfWeek === 0 &&
