@@ -938,6 +938,12 @@ async function loadTextBeginning(
     (vespersTriodionData != undefined &&
       ("readings" in vespersTriodionData || "gospel" in vespersTriodionData))
   ) {
+    if (dayData["class"] === 11 && season === "Forelent" && dayOfWeek > 0 && vespersTriodionData != undefined) {
+      // the triodion readings not said at Great vespersm but for Fri they are moved to the small vespers (dol 247)
+      delete vespersTriodionData["readings"];
+      delete vespersTriodionData["second_prokimenon"];
+    }
+
     document.getElementById("readings_selector").innerHTML = `
           <label><input type="radio" name="readingsChoice" value="show"> Show the insert with full readings.</label><br>
           <label><input type="radio" name="readingsChoice" value="hide" checked> Hide the insert with full readings.</label>
