@@ -36,7 +36,7 @@ import {
   specialSunday,
   dayTransfer,
   isTriodionFeastAfterPentecost,
-  resolveHypapanteDepartedClash
+  resolveHypapanteDepartedClash,
 } from "./script.js";
 var address = `Text\\English`;
 
@@ -103,7 +103,12 @@ export async function enhanceVespers(priest, full, date) {
     vespersMenaionData["aposticha_verses"] =
       vespersMenaionDataFeast["aposticha_verses"];
   }
-  [season, seasonWeek] = resolveHypapanteDepartedClash(dateAddress, season, seasonWeek, dayOfWeek);
+  [season, seasonWeek] = resolveHypapanteDepartedClash(
+    dateAddress,
+    season,
+    seasonWeek,
+    dayOfWeek,
+  );
 
   const isStBasil =
     dateAddress === "12\\25" ||
@@ -1733,7 +1738,7 @@ async function makeLentenEnding(
   // 2) 3-prostration Ephrem and half conclusion (Sun evenings - Dol p381)
   // 3) 3-prostration Ephrem and full conclusion (feasts - p267)
   // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284)
-  // 5) no Ephrem and full conclusion (forelent Thu and Sat p377)
+  // 5) no Ephrem (or prostrations) and full conclusion (forelent Thu and Sat p377)
   const noEphrem =
     (season === "Forelent" &&
       seasonWeek === 3 &&
@@ -1770,7 +1775,8 @@ async function makeLentenEnding(
       text = `${LHM} <span class="redtext">(40)</span><br>${gloryAndNow}<br><br>${text}`;
     }
   }
-  text += StEphremPrayer(priest, smallEphrem, noEphrem);
+  if (!(noEphrem && season === "Forelent"))
+    text += StEphremPrayer(priest, smallEphrem, noEphrem);
   if (noConclusion) return text;
   return (
     text +
