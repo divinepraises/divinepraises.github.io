@@ -357,9 +357,7 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     document.getElementById("st_ephrem").innerHTML = "";
   }
 
-  let verseHead = `Verse`;
-  if (hour === "1hour") verseHead += "s";
-  verseHead =  `<div class="subhead">${verseHead}</div><br>`;
+  let verseHead = `<div class="subhead">${hourData["chapter_header"]}</div><br>`;
   if (hour === "1hour" && isLenten && dayData["class"] < 8) {
     document.getElementById("chapter").innerHTML = verseHead + replaceCapsWords(
       hourData["chapter"],
