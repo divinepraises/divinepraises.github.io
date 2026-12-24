@@ -190,11 +190,10 @@ export async function enhanceMidnight(priest, full, date) {
     );
   }
 
-  var beforeGlory = `<div class=subhead>${nocturnData["dismissal"]}</div><br>`;
   if (variant != "e") {
     document.getElementById("endingBlock").innerHTML = `
-            ${beforeGlory}
-            ${await endingBlockMinor(priest, dayOfWeek, "", season === "Pentecost" && (seasonWeek < 5 || (seasonWeek === 5 && dayOfWeek < 4)), true)}<br>`;
+            <div class=subhead>${nocturnData["dismissal"]}</div><br>
+            ${await endingBlockMinor(priest, dayOfWeek, "", season === "Pentecost" && (seasonWeek < 5 || (seasonWeek === 5 && dayOfWeek < 4)), dayOfWeek === 0)}<br>`;
 
     document.getElementById("after_prayers").innerHTML = afterPrayers;
   }
