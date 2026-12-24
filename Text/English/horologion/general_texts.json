@@ -65,9 +65,10 @@
   "functionNames": {
     "priest": "Priest:",
     "deacon": "Deacon:",
-    "leader": "Chairman:",
+    "leader": "Leader:",
     "reader": "Reader:",
-    "choir": "Choir (if there be):"
+    "choir": "Choir (if there be):",
+    "choir_present": "Choir:"
   },
   "hirmosName": "Hirmos"
 }
