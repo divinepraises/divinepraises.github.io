@@ -302,13 +302,19 @@ export async function endingBlockMinor(
   dayOfWeek,
   specialDismissal,
   isPentecost = false,
+  omitPreGlory = false,
 ) {
-  var gn;
+  var gn = "";
+  if (withPriest === "1" && !omitPreGlory) {
+    let priestlyExclamationsData = await getData(
+      `${address}\\horologion\\priestly_exclamations.json`,
+    );
+    gn = `${priestlyExclamationsData["Christ"]}<br><br>`;
+  }
   if (isPentecost) {
-    const troparion =
-      (gn = `${(await getData(`${address}\\triodion\\EasterWeek\\00_major.json`))["troparion"].join("* ")}`);
+    gn += `${(await getData(`${address}\\triodion\\EasterWeek\\00_major.json`))["troparion"].join("* ")}`;
   } else {
-    gn = `${glory}* ${andNow}`;
+    gn += `${glory}* ${andNow}`;
   }
 
   return `${gn}*

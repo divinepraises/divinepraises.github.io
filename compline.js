@@ -497,15 +497,8 @@ async function loadComplineEnding(
       );
     } else document.getElementById("st_ephrem").innerHTML = "";
   }
-  var beforeGlory = "";
-  if (priest === "1") {
-    beforeGlory =
-      (await getData(`${address}\\horologion\\priestly_exclamations.json`))[
-        "Christ"
-      ] + "<br><br>";
-  }
   document.getElementById("endingBlock").innerHTML =
-    `${beforeGlory}${await endingBlockMinor(priest, dayOfWeek, "", season === "Pentecost" && (seasonWeek < 5 || (seasonWeek === 5 && dayOfWeek < 4)))}<br>`;
+    `${await endingBlockMinor(priest, dayOfWeek, "", season === "Pentecost" && (seasonWeek < 5 || (seasonWeek === 5 && dayOfWeek < 4)))}<br>`;
 }
 
 async function smallComplineBeginning(
@@ -1636,7 +1629,9 @@ export function penitentialTroparia(withPriest, endingData, ekteniasData) {
     tropList.join("<br><br>");
 
   if (withPriest == 1) {
-    return trop + "<br><br>" + ekteniasData["at_compline"].join("<br><br>");
+    return (
+      trop + "<br><br>" + ekteniasData["at_compline"].join("<br><br>") + "<br>"
+    );
   }
   return trop + "<br><br>";
 }

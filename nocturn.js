@@ -191,17 +191,10 @@ export async function enhanceMidnight(priest, full, date) {
   }
 
   var beforeGlory = `<div class=subhead>${nocturnData["dismissal"]}</div><br>`;
-  if (priest === "1" && dayOfWeek > 0) {
-    // this is required on weekdays only
-    beforeGlory +=
-      (await getData(`${address}\\horologion\\priestly_exclamations.json`))[
-        "Christ"
-      ] + "<br><br>";
-  }
   if (variant != "e") {
     document.getElementById("endingBlock").innerHTML = `
             ${beforeGlory}
-            ${await endingBlockMinor(priest, dayOfWeek, "", season === "Pentecost" && (seasonWeek < 5 || (seasonWeek === 5 && dayOfWeek < 4)))}<br>`;
+            ${await endingBlockMinor(priest, dayOfWeek, "", season === "Pentecost" && (seasonWeek < 5 || (seasonWeek === 5 && dayOfWeek < 4)), true)}<br>`;
 
     document.getElementById("after_prayers").innerHTML = afterPrayers;
   }
@@ -512,11 +505,7 @@ async function constructCanonNocturn(
       );
       document.getElementById("all_hours_prayer").innerHTML =
         ekteniasData["at_compline"].join("<br><br>") + "<br>";
-      let priestlyExclamationsData = await getData(
-        `${address}\\horologion\\priestly_exclamations.json`,
-      );
-      document.getElementById("endingBlock").innerHTML =
-        `${priestlyExclamationsData["Christ"]}<br><br>
+      document.getElementById("endingBlock").innerHTML = `
             ${glory}* ${andNow}* ${LHM} ${LHM} ${LHM}* ${giveTheBlessing(priest)}<br><br>
             ${dismissalMajor(0, 0, "", priest, true, "", [], "", SaturdayData["specialDismissal"], "")}<br><br>`;
     } else {
