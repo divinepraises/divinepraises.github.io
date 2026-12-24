@@ -38,6 +38,7 @@ import {
   dayTransfer,
   isTriodionFeastAfterPentecost,
   resolveHypapanteDepartedClash,
+  resolveHypapanteForefeastDepartedClash,
 } from "./script.js";
 var address = `Text\\English`;
 
@@ -109,6 +110,15 @@ export async function enhanceVespers(priest, full, date) {
     season,
     seasonWeek,
     dayOfWeek,
+  );
+  // this also modifies vespersMenaionData inplace
+  dayData = await resolveHypapanteForefeastDepartedClash(
+    dateAddress,
+    season,
+    seasonWeek,
+    dayOfWeek,
+    dayData,
+    vespersMenaionData,
   );
 
   const isStBasil =

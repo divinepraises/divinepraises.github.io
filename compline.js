@@ -33,6 +33,7 @@ import {
   dayTransfer,
   isTriodionFeastAfterPentecost,
   resolveHypapanteDepartedClash,
+  resolveHypapanteForefeastDepartedClash,
 } from "./script.js";
 import { vespersEnding } from "./vespers.js";
 import { EasterHour } from "./minor_hour.js";
@@ -83,6 +84,13 @@ export async function enhanceCompline(priest, full, date) {
     season,
     seasonWeek,
     dayOfWeek,
+  );
+  dayData = await resolveHypapanteForefeastDepartedClash(
+    dateAddress,
+    season,
+    seasonWeek,
+    dayOfWeek,
+    dayData,
   );
 
   let transfer = dayTransfer(season, seasonWeek, dayOfWeek, dd, mm);
