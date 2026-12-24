@@ -34,6 +34,7 @@ import {
   dayTransfer,
   isTriodionFeastAfterPentecost,
   resolveHypapanteDepartedClash,
+  resolveHypapanteForefeastDepartedClash,
 } from "./script.js";
 import { arrangeProkimenon, frameReadings } from "./vespers.js";
 
@@ -245,6 +246,13 @@ export async function enhanceMinorHour(hour, priest, full, date) {
       "kontakia"
     ];
   }
+  dayData = await resolveHypapanteForefeastDepartedClash(
+    dateAddress,
+    season,
+    seasonWeek,
+    dayOfWeek,
+    dayData,
+  );
 
   if ("use kontakion at compline" in dayData) {
     // Sep 23, Dol. p 144

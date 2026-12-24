@@ -5,6 +5,7 @@ import {
   tripleAlleluia,
   LHM,
   gloryAndNow,
+  getTextIfArray,
 } from "./text_generation.js";
 var address = `Text\\English`;
 
@@ -271,7 +272,58 @@ export async function specialSunday(month, day) {
   }
 }
 
-export function resolveHypapanteDepartedClash(dateAddress, season, seasonWeek, dayOfWeek) {
+export async function resolveHypapanteForefeastDepartedClash(
+  dateAddress,
+  season,
+  seasonWeek,
+  dayOfWeek,
+  dayData,
+  vespersMenaionData = undefined,
+) {
+  if (
+    dateAddress === "01\\31" &&
+    season === "Forelent" &&
+    seasonWeek === 2 &&
+    dayOfWeek === 5
+  ) {
+    // if forefeast of Hypapante is Sat for the Dead, it is moved into jan 31
+    let specialDayData = await getData(`${address}\\menaion\\02\\01.json`);
+    dayData["troparia"] = [getTextIfArray(dayData["troparia"])];
+    dayData["kontakia"] = [getTextIfArray(dayData["kontakia"])];
+    dayData["troparia"].push(
+      specialDayData["troparia"][specialDayData["troparia"].length - 1],
+    );
+    dayData["kontakia"].push(
+      specialDayData["kontakia"][specialDayData["kontakia"].length - 1],
+    );
+    dayData["forefeast"] = "02/02";
+
+    if (vespersMenaionData) {
+      let specialVespersData = await getData(
+        `${address}\\menaion\\02\\01_vespers.json`,
+      );
+      let specialPs140 = specialVespersData["ps140"];
+      vespersMenaionData["ps140"] = specialPs140
+        .slice(0, 4)
+        .concat(vespersMenaionData["ps140"].slice(0, 4))
+        .concat(vespersMenaionData["ps140"].slice(6, 9))
+        .concat(["n", specialPs140[9], specialPs140[specialPs140.length - 1]]);
+      vespersMenaionData["aposticha"] = specialVespersData["aposticha"]
+        .slice(0, 4)
+        .concat(vespersMenaionData["aposticha"])
+        .concat([specialVespersData["aposticha"][4], "n"])
+        .concat(specialVespersData["aposticha"][6]);
+    }
+  }
+  return dayData;
+}
+
+export function resolveHypapanteDepartedClash(
+  dateAddress,
+  season,
+  seasonWeek,
+  dayOfWeek,
+) {
   // Hypapante on the Saturday of the dead cancels triodion, and the Sat is moved (p246)
   if (
     dateAddress === "02\\02" &&
@@ -315,8 +367,13 @@ export async function showMenaionDate(
   var specialName = "";
   var note = "";
   var specialClass = 4;
-  [season, seasonWeek] = resolveHypapanteDepartedClash(dateAddress, season, seasonWeek, dayOfWeek);
-  
+  [season, seasonWeek] = resolveHypapanteDepartedClash(
+    dateAddress,
+    season,
+    seasonWeek,
+    dayOfWeek,
+  );
+
   if (new Date(`${yyyy}-${mm}-${dd}`).getUTCDay() === 0) {
     const specialSundayName = await specialSunday(mm, dd);
     if (specialSundayName != undefined) {
@@ -384,8 +441,18 @@ export async function showMenaionDate(
       dayData = await getData(`${address}\\menaion\\${dateAddress}.json`);
     }
     var dayClass = dayData["class"];
+    dayData = await resolveHypapanteForefeastDepartedClash(
+      dateAddress,
+      season,
+      seasonWeek,
+      dayOfWeek,
+      dayData,
+    );
 
-    if ("forefeast" in dayData) {
+    if (
+      "forefeast" in dayData &&
+      !(season === "Forelent" && seasonWeek === 2 && dayOfWeek === 6)
+    ) {
       let feast = await getData(
         `${address}\\menaion\\${dayData["forefeast"]}.json`,
       );
