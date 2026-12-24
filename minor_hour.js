@@ -19,6 +19,7 @@ import {
   amen,
   getCommonTextArray,
   getTextIfArray,
+  functionNames,
 } from "./text_generation.js";
 import {
   readFromAddress,
@@ -478,13 +479,13 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     var roles;
     if (priest === "1")
       roles = [
-        `<span class="redtext">Priest:</span>`,
-        `<span class="redtext">Choir:</span>`,
+        `<span class="redtext">${functionNames["priest"]}</span>`,
+        `<span class="redtext">${functionNames["choir_present"]}</span>`,
       ];
     else
       roles = [
-        `<span class="redtext">Chairman:</span>`,
-        `<span class="redtext">Choir:</span>`,
+        `<span class="redtext">${functionNames["leader"]}</span>`,
+        `<span class="redtext">${functionNames["choir_present"]}</span>`,
       ];
     const EasterData = await getData(
       `${address}\\triodion\\EasterWeek\\00_major.json`,
@@ -568,12 +569,12 @@ async function arrangeRoyalHours(additionalElements, hour, priest) {
 
   res += `
             <div class="rubric">Tone ${prokData[0]}</div>
-            <span class="redtext">Choir:</span> ${prokData[1]}* ${prokData[2]}<br>`;
+            <span class="redtext">${functionNames["choir_present"]}</span> ${prokData[1]}* ${prokData[2]}<br>`;
   for (let verse of prokData.slice(3)) {
-    res += `<span class="redtext">v.</span> ${verse}<br><span class="redtext">Choir:</span> ${prokData[1]}* ${prokData[2]}<br>`;
+    res += `<span class="redtext">v.</span> ${verse}<br><span class="redtext">${functionNames["choir_present"]}</span> ${prokData[1]}* ${prokData[2]}<br>`;
   }
   res += `
-            <span class="redtext">v.</span> ${prokData[1]} <br><span class="redtext">Choir:</span> ${prokData[2]}<br><br>`;
+            <span class="redtext">v.</span> ${prokData[1]} <br><span class="redtext">${functionNames["choir_present"]}</span> ${prokData[2]}<br><br>`;
 
   // readings
   res += `<div class="subhead">Readings</div><br>`;
@@ -1651,7 +1652,7 @@ export async function EasterHour(hour, priest, full, date) {
         <span class="redtext"><h2>The Paschal hour</h2></span>
         <div class="rubric">${properTexts["chant note"]}</div><br>
         ${getBeginning(priest)}<br><br>
-		<span class="redtext">Choir:</span> ${amen}<br><br>
+		<span class="redtext">${functionNames["choir_present"]}</span> ${amen}<br><br>
 	    <span id="come_let_us"><div class="subhead">Easter troparion</div></span><br>
 		${properTexts["troparion"]} <span class="redtext">(3)</span><br><br>
 	    <div class="subhead">Stichera of resurrection</div><br>
@@ -1676,7 +1677,7 @@ export async function EasterHour(hour, priest, full, date) {
         ${moreHonorable}<br><br>
         ${inTheName}<br><br>
         ${prayerBlessingMayGodBeGracious(priest, "3hour")}<br><br>
-		<span class="redtext">Choir:</span> ${amen}<br><br>
+		<span class="redtext">${functionNames["choir_present"]}</span> ${amen}<br><br>
         <div class="rubric">${next}</div>
         <div class="rubric">${properTexts["ending_note"]}</div>
 		${properTexts["troparion"]} <span class="redtext">(3)</span><br><br>

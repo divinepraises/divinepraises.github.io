@@ -23,6 +23,7 @@ import {
   giveTheBlessing,
   dismissalMajor,
   cross,
+  functionNames,
 } from "./text_generation.js";
 import {
   kathismaToText,
@@ -926,7 +927,7 @@ async function loadTextBeginning(
     ektenia_small[3] = vespersTriodionData["kneeling_prayers"][4];
     prokimenon += `
             <br>${vespersTriodionData["kneeling_prayers"][0]}<br><br>
-            <span class="redtext">Choir:</span> ${LHM} <span class="redtext">(3)</span><br><br>
+            <span class="redtext">${functionNames["choir_present"]}</span> ${LHM} <span class="redtext">(3)</span><br><br>
             ${vespersTriodionData["kneeling_prayers"][1]}<br><br>
             ${makeEktenia(ektenia_small, priestOrDeacon)}
             `;
@@ -1007,7 +1008,7 @@ async function loadTextBeginning(
       ektenia_small[3] = vespersTriodionData["kneeling_prayers"][6];
       doxology += `
                 <br><br>${vespersTriodionData["kneeling_prayers"][0]}<br><br>
-                <span class="redtext">Choir:</span> ${LHM} <span class="redtext">(3)</span><br><br>
+                <span class="redtext">${functionNames["choir_present"]}</span> ${LHM} <span class="redtext">(3)</span><br><br>
                 ${vespersTriodionData["kneeling_prayers"][3]}<br><br>
                 ${makeEktenia(ektenia_small, priestOrDeacon)}
                 `;
@@ -1030,7 +1031,7 @@ async function loadTextBeginning(
         ektenia_small[3] = vespersTriodionData["kneeling_prayers"][5];
         augmented += `
                     ${vespersTriodionData["kneeling_prayers"][0]}<br><br>
-                    <span class="redtext">Choir:</span> ${LHM} <span class="redtext">(3)</span><br><br>
+                    <span class="redtext">${functionNames["choir_present"]}</span> ${LHM} <span class="redtext">(3)</span><br><br>
                     ${vespersTriodionData["kneeling_prayers"][2]}<br><br>
                     ${makeEktenia(ektenia_small, priestOrDeacon)}<br><br>
                 `;
@@ -1335,6 +1336,7 @@ async function loadTextEnding(
     document.getElementById("ektenia_augmented_or_ps33").innerHTML =
       await makeLentenEnding(
         priest,
+        priestOrDeacon,
         season,
         seasonWeek,
         dayOfWeek,
@@ -1402,13 +1404,13 @@ async function loadTextEnding(
     var roles;
     if (priest === "1")
       roles = [
-        `<span class="redtext">Priest:</span>`,
-        `<span class="redtext">Choir:</span>`,
+        `<span class="redtext">${functionNames["priest"]}</span>`,
+        `<span class="redtext">${functionNames["choir_present"]}</span>`,
       ];
     else
       roles = [
-        `<span class="redtext">Chairman:</span>`,
-        `<span class="redtext">Choir:</span>`,
+        `<span class="redtext">${functionNames["leader"]}</span>`,
+        `<span class="redtext">${functionNames["choir_present"]}</span>`,
       ];
     const EasterData = await getData(
       `${address}\\triodion\\EasterWeek\\00_major.json`,
@@ -1431,13 +1433,13 @@ async function loadTextEnding(
     var roles;
     if (priest === "1")
       roles = [
-        `<span class="redtext">Priest:</span>`,
-        `<span class="redtext">Choir:</span>`,
+        `<span class="redtext">${functionNames["priest"]}</span>`,
+        `<span class="redtext">${functionNames["choir_present"]}</span>`,
       ];
     else
       roles = [
-        `<span class="redtext">Chairman:</span>`,
-        `<span class="redtext">Choir:</span>`,
+        `<span class="redtext">${functionNames["leader"]}</span>`,
+        `<span class="redtext">${functionNames["choir_present"]}</span>`,
       ];
     const EasterData = await getData(
       `${address}\\triodion\\EasterWeek\\00_major.json`,
@@ -1465,7 +1467,7 @@ export async function makePs33(priest, vigilVespersData) {
   text += ps33;
   text += "<br><br>";
   if (priest === "1") {
-    text += `<span class="redtext">Priest:</span> ${vigilVespersData["blessing"]}<br><br><span class="redtext">Choir:</span> ${amen}<br><br>`;
+    text += `<span class="redtext">${functionNames["priest"]}</span> ${vigilVespersData["blessing"]}<br><br><span class="redtext">${functionNames["choir_present"]}</span> ${amen}<br><br>`;
   }
   text += `<div class="rubric">${vigilVespersData["vigil_note"]}</div><br>`;
   document.getElementById("ektenia_augmented_or_ps33").innerHTML = text;
@@ -1552,17 +1554,17 @@ async function makeLytiaPrayers(
   else saintNames = constructDayName(dayData, false);
   var lytia = `
         ${lytiaPrayers[0]}<br><br>
-        <span class="redtext">Choir:</span> ${LHM} <span class="redtext">(12)</span><br><br>
+        <span class="redtext">${functionNames["choir_present"]}</span> ${LHM} <span class="redtext">(12)</span><br><br>
         ${lytiaPrayers[1]}<br><br>
-        <span class="redtext">Choir:</span> ${vigilVespersData["greek_kyrie"]} <span class="redtext">(12)</span><br><br>
+        <span class="redtext">${functionNames["choir_present"]}</span> ${vigilVespersData["greek_kyrie"]} <span class="redtext">(12)</span><br><br>
         ${lytiaPrayers[2]}<br><br>
-        <span class="redtext">Choir:</span> ${amen}<br><br>
+        <span class="redtext">${functionNames["choir_present"]}</span> ${amen}<br><br>
         ${priestlyExclamationsData["peace"]}<br><br>
-        <span class="redtext">Choir:</span> ${priestlyExclamationsData["andWith"]}<br><br>
+        <span class="redtext">${functionNames["choir_present"]}</span> ${priestlyExclamationsData["andWith"]}<br><br>
         ${priestlyExclamationsData["deacon"]} ${priestlyExclamationsData["bow"]}<br><br>
-        <span class="redtext">Choir:</span> ${TYL}<br><br>
+        <span class="redtext">${functionNames["choir_present"]}</span> ${TYL}<br><br>
         ${lytiaPrayers[3]}<br><br>
-        <span class="redtext">Choir:</span> ${amen}<br><br>
+        <span class="redtext">${functionNames["choir_present"]}</span> ${amen}<br><br>
         `;
   if (saintNames === "") lytia = replaceCapsWords(lytia, { SAINT: "" });
   else {
@@ -1725,6 +1727,7 @@ export async function makeEndingBlockMajor(
 
 async function makeLentenEnding(
   priest,
+  priestOrDeacon,
   season,
   seasonWeek,
   dayOfWeek,
@@ -1770,15 +1773,15 @@ async function makeLentenEnding(
             <div class="subhead">Lenten conclusion</div><br>
             ${LHM} <span class="redtext">(40)</span> ${giveTheBlessing(false)}<br><br>
             ${HeWhoIs(priest)}<br><br>
-            <span class="redtext">Choir:</span> ${amen}<br><br>
+            <span class="redtext">${functionNames["choir_present"]}</span> ${amen}<br><br>
             ${lentenPrayer}<br><br>
-            <span class="redtext">Choir:</span> ${amen}<br><br>
+            <span class="redtext">${functionNames["choir_present"]}</span> ${amen}<br><br>
             ${LHM} <span class="redtext">(3)</span><br><br>
             ${gloryAndNow}<br><br>
             ${moreHonorable}<br><br>
             ${inTheName}<br><br>
             ${prayerBlessingMayGodBeGracious(priest, "vespers")}<br><br>
-            <span class="redtext">Choir:</span> ${amen}<br><br>`;
+            <span class="redtext">${functionNames["choir_present"]}</span> ${amen}<br><br>`;
   } else {
     if (priest == "1") {
       text =
@@ -2997,7 +3000,7 @@ function makeReadings(
       text += `${alleluia}<br>`;
       for (let verse of gospelData[0].slice(1, gospelData[0].length)) {
         text += `<span class="redtext">v.</span> ${verse} <br>
-                    <span class="redtext">Choir:</span> ${alleluia}<br>`;
+                    <span class="redtext">${functionNames["choir_present"]}</span> ${alleluia}<br>`;
       }
       text += "<br>";
     }
@@ -3022,13 +3025,13 @@ function makeReadings(
       text += `<div class="rubric">Tone ${trops[0]}</div>`;
       text += `<div class="rubric">The troparion and verses are proclaimed by a reader or a priest.</div>`;
       text += `${trops[1]} ${trops[2]}<br><br>`;
-      text += `<span class="redtext">Choir:</span> ${trops[2]}<br><br>`;
+      text += `<span class="redtext">${functionNames["choir_present"]}</span> ${trops[2]}<br><br>`;
       for (let verse of trops.slice(3, trops.length)) {
-        text += `<span class="redtext">v.</span> ${verse} <br><br><span class="redtext">Choir:</span> ${trops[2]}<br><br>`;
+        text += `<span class="redtext">v.</span> ${verse} <br><br><span class="redtext">${functionNames["choir_present"]}</span> ${trops[2]}<br><br>`;
       }
       if (trops[1] != "") {
-        text += `<span class="redtext">v.</span> ${gloryAndNow} <br><br><span class="redtext">Choir:</span> ${trops[2]}<br><br>`;
-        text += `<span class="redtext">v.</span> ${trops[1]} <br><br><span class="redtext">Choir:</span> ${trops[2]}<br><br>`;
+        text += `<span class="redtext">v.</span> ${gloryAndNow} <br><br><span class="redtext">${functionNames["choir_present"]}</span> ${trops[2]}<br><br>`;
+        text += `<span class="redtext">v.</span> ${trops[1]} <br><br><span class="redtext">${functionNames["choir_present"]}</span> ${trops[2]}<br><br>`;
       }
     }
     if (priest === "1") {
@@ -3048,9 +3051,9 @@ function makeReadings(
     text += `<div class="rubric">Tone ${trops[0]}</div>`;
     text += `${trops[1]}* ${trops[2]}<br><br>`;
     for (let verse of trops.slice(3, trops.length)) {
-      text += `<span class="redtext">v.</span> ${verse} <br><br><span class="redtext">Choir:</span> ${trops[1]}* ${trops[2]}<br><br>`;
+      text += `<span class="redtext">v.</span> ${verse} <br><br><span class="redtext">${functionNames["choir_present"]}</span> ${trops[1]}* ${trops[2]}<br><br>`;
     }
-    text += `<span class="redtext">v.</span> ${trops[1]} <br><br><span class="redtext">Choir:</span> ${trops[2]}<br><br>`;
+    text += `<span class="redtext">v.</span> ${trops[1]} <br><br><span class="redtext">${functionNames["choir_present"]}</span> ${trops[2]}<br><br>`;
 
     text += `<div class="subhead">Epistle</div><br>`;
     i += 1;
@@ -3075,7 +3078,7 @@ function makeReadings(
     text += `<div class="rubric">Tone ${trops[0]}</div>`;
     text += `${alleluia}<br><br>`;
     for (let verse of trops.slice(1, trops.length)) {
-      text += `<span class="redtext">v.</span> ${verse} <br><br><span class="redtext">Choir:</span> ${alleluia}<br><br>`;
+      text += `<span class="redtext">v.</span> ${verse} <br><br><span class="redtext">${functionNames["choir_present"]}</span> ${alleluia}<br><br>`;
     }
 
     text += `<div class="subhead">Gospel</div><br>`;
@@ -3094,13 +3097,13 @@ export function arrangeProkimenon(prokData) {
   if (prokData[2] === "") asterisk = "";
   var prokimenon = `
         <div class="rubric">Tone ${prokData[0]}</div>
-        <span class="redtext">Choir:</span> ${prokData[1]}${asterisk} ${prokData[2]}<br>`;
+        <span class="redtext">${functionNames["choir_present"]}</span> ${prokData[1]}${asterisk} ${prokData[2]}<br>`;
   for (let verse of prokData.slice(3)) {
-    prokimenon += `<span class="redtext">v.</span> ${verse}<br><span class="redtext">Choir:</span> ${prokData[1]}${asterisk} ${prokData[2]}<br>`;
+    prokimenon += `<span class="redtext">v.</span> ${verse}<br><span class="redtext">${functionNames["choir_present"]}</span> ${prokData[1]}${asterisk} ${prokData[2]}<br>`;
   }
   if (prokData[2] != "") {
     prokimenon += `
-            <span class="redtext">v.</span> ${prokData[1]} <br><span class="redtext">Choir:</span> ${prokData[2]}<br>`;
+            <span class="redtext">v.</span> ${prokData[1]} <br><span class="redtext">${functionNames["choir_present"]}</span> ${prokData[2]}<br>`;
   }
   return prokimenon;
 }
@@ -4446,7 +4449,7 @@ export function makeEktenia(ekteniaData, priestOrDeacon, key = false) {
     else if (index === num_petitions)
       ektenia += `<b>${petition}</b><br>${TYL}<br><br>`;
     else if (index === num_petitions + 1)
-      ektenia += `<span class="redtext">Priest: </span><b>${petition}</b><br>${amen}`;
+      ektenia += `<span class="redtext">${functionNames["priest"]} </span><b>${petition}</b><br>${amen}`;
     else if (key === "supplication")
       ektenia += `<b>${petition}</b><br>${GTL}<br><br>`;
   }
@@ -4465,8 +4468,8 @@ async function makePs103(great, isEasterWeek, priest) {
     var roles;
     if (priest === "1")
       roles = [
-        `<span class="redtext">Priest:</span>`,
-        `<span class="redtext">Choir:</span>`,
+        `<span class="redtext">${functionNames["priest"]}</span>`,
+        `<span class="redtext">${functionNames["choir_present"]}</span>`,
       ];
     else
       roles = [
@@ -4484,7 +4487,7 @@ async function makePs103(great, isEasterWeek, priest) {
     if (priest === "0")
       roles = [
         `<span class="redtext">v.</span>`,
-        `<span class="redtext">Choir:</span>`,
+        `<span class="redtext">${functionNames["choir_present"]}</span>`,
       ];
     var verses = EasterData["verses"];
     verses = verses.concat([glory, andNow]);
