@@ -611,7 +611,7 @@ async function arrangeRoyalHours(additionalElements, hour, priest) {
             ${priestlyExclamationsData["wisdomAttentive"]} ${priestlyExclamationsData["letUsGospel"]}<br><br>
             ${priestlyExclamationsData["peace"]}<br><br>
             ${priestlyExclamationsData["andWith"]}<br><br>
-            ${priestlyExclamationsData["deacon"]} ${readingsData[4]}<br><br>
+            ${priestlyExclamationsData["deacon"]} <b>${readingsData[4]}</b><br><br>
             ${gloryBefore}<br><br>
             ${priestlyExclamationsData["priest"]}
             <b>${readingsData[5]}</b><br><br>
