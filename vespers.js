@@ -4167,7 +4167,9 @@ async function makePsalm140(
           !gloryWasAdded &&
           dayOfWeek === 0 &&
           (prePostFeast != "" || dayData["class"] <= 10)) ||
-        (dayOfWeek === 6 && prePostFeast != "")
+        (dayOfWeek === 6 &&
+          prePostFeast != "" &&
+          !("special_prokimenon_index" in vespersMenaionData))
       ) {
         // add festal theotokion as glory, if it is a Sunday
         stychera = "g";
