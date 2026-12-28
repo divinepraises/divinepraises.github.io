@@ -1021,6 +1021,9 @@ async function selectTropar(
       // for the deceased or fathers
       if (Array.isArray(dayTrop) && dayTrop.length === 2)
         return `${dayTrop[0]}<br><br>${glory}<br><br>${dayTrop[1]}`;
+      if (prePostFeast != "" && dayData[prePostFeast] === "02//02") {
+        return `${prePostFeastTroparion}<br><br>${glory}<br><br>${dayTrop}`;
+      }
       return glory + "<br><br>" + dayTrop;
     } else {
       // fatehrs + polyeleios
@@ -1478,11 +1481,12 @@ async function selectKondak(
     dayTriodionData != undefined &&
     season === "Forelent" &&
     seasonWeek === 3 &&
-    dayData["class"] >= 8 &&
+    (dayData["class"] >= 8 ||
+      (prePostFeast != "" && dayData[prePostFeast] === "02//02")) &&
     "kontakia" in dayTriodionData
   ) {
     // sat of fathers + feast
-    if (hour === "1hour" || hour === "6hour") return dayData["kontakia"];
+    if (hour === "1hour" || hour === "6hour") return prePostFeastKontakion;
     else return dayTriodionData["kontakia"];
   } else if (dayTriodionData != undefined && "kontakia" in dayTriodionData) {
     // other Triod
