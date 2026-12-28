@@ -496,7 +496,8 @@ export async function showMenaionDate(
       (season === "Pentecost" && seasonWeek === 6 && dayOfWeek === 6) || // all souls in Pentecost
       (season === "Pentecost" && seasonWeek === 7 && dayOfWeek === 1) || // Pent. Monday
       specialClass === 11 || // OL of Perpetual help
-      (specialClass >= 8 && dayClass < 10) // Saints of 6 or 7th council
+      (specialClass >= 8 && dayClass < 10) || // Saints of 6 or 7th council
+      (specialName != "" && mm === "12" && dayClass < 8 && dayOfWeek === 0) // Sundays before and after Christmas
     ) {
       dayName = "";
       dayClass = 4;

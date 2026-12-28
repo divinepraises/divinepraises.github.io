@@ -1604,6 +1604,14 @@ async function selectKondak(
     else if (hour === "3hour") return dayKond[1];
     return dayKond[2];
   }
+  if (
+    prePostFeast === "postfeast" &&
+    dayData[prePostFeast] === "12//25" &&
+    "no_kathisma" in dayData
+  ) {
+    // Dec 26 - special kintakion (unless on Sun)
+    return getTextIfArray(dayData["kontakia"]);
+  }
 
   if (prePostFeast != "") {
     if (hour === "1hour" || hour === "6hour") {
