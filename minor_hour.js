@@ -1609,7 +1609,7 @@ async function selectKondak(
     dayData[prePostFeast] === "12//25" &&
     "no_kathisma" in dayData
   ) {
-    // Dec 26 - special kintakion (unless on Sun)
+    // Dec 26 - special kontakion (unless on Sun)
     return getTextIfArray(dayData["kontakia"]);
   }
 
