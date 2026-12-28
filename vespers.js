@@ -1764,12 +1764,15 @@ async function makeLentenEnding(
   // 1) full Ephrem and full conclusion (all cases except following)
   // 2) 3-prostration Ephrem and half conclusion (Sun evenings - Dol p381)
   // 3) 3-prostration Ephrem and full conclusion (feasts - p267)
-  // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284, forefeast on Wed/Fri of forelent 242)
+  // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284, fore/postfeast on Wed/Fri of forelent 242)
   // 5) no Ephrem (or prostrations) and full conclusion (forelent Thu and Sat p377)
   const noEphrem =
     (season === "Forelent" &&
       seasonWeek === 3 &&
-      (dayOfWeek === 4 || dayOfWeek === 6 || "forefeast" in dayData)) ||
+      (dayOfWeek === 4 ||
+        dayOfWeek === 6 ||
+        "forefeast" in dayData ||
+        "postfeast" in dayData)) ||
     (season === "Lent" && dayOfWeek === 6) ||
     dayClass >= 8;
   const smallEphrem =
@@ -1778,7 +1781,8 @@ async function makeLentenEnding(
     (season === "Lent" && dayOfWeek === 6) ||
     dayOfWeek === 1 ||
     dayClass >= 11 ||
-    (season === "Forelent" && "forefeast" in dayData);
+    (season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData));
 
   var text = "";
   if ((!noEphrem && !smallEphrem) || (dayOfWeek === 1 && dayClass < 8)) {
@@ -1834,7 +1838,10 @@ export async function makeTroparia(
     isLenten &&
     dayOfWeek < 6 &&
     !("no_kathisma" in dayData) &&
-    !("forefeast" in dayData && season === "Forelent")
+    !(
+      season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData)
+    )
   ) {
     const lentenTrop = (
       await getData(`${address}\\horologion\\lenten_vespers.json`)

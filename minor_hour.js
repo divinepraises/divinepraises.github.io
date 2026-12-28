@@ -312,7 +312,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     dayTriodionData,
     isLenten &&
       dayData["class"] < 8 &&
-      !(season === "Forelent" && "forefeast" in dayData),
+      !(
+        season === "Forelent" &&
+        ("forefeast" in dayData || "postfeast" in dayData)
+      ),
   ).then((tropar) => {
     document.getElementById("troparia").innerHTML = tropar;
   });
@@ -321,7 +324,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     isLenten &&
     dayData["class"] < 8 &&
     !(dayTriodionData != undefined && "kontakia" in dayTriodionData) &&
-    !(season === "Forelent" && "forefeast" in dayData)
+    !(
+      season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData)
+    )
   )
     document.getElementById("kontakia_header").innerHTML =
       `<div class="subhead">Lenten troparia</div>`;
@@ -341,7 +347,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     dayTriodionData,
     isLenten &&
       dayData["class"] < 8 &&
-      !(season === "Forelent" && "forefeast" in dayData),
+      !(
+        season === "Forelent" &&
+        ("forefeast" in dayData || "postfeast" in dayData)
+      ),
   ).then((kondak) => {
     document.getElementById("kontakia").innerHTML = kondak;
   });
@@ -350,7 +359,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
   if (
     isLenten &&
     dayData["class"] < 8 &&
-    !(season === "Forelent" && "forefeast" in dayData)
+    !(
+      season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData)
+    )
   )
     theotokionRubric = `<div class="rubric">${cross} During the theotokion, three bows are made.</div>`;
   document.getElementById("theotokion").innerHTML =
@@ -383,7 +395,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     hour === "1hour" &&
     isLenten &&
     dayData["class"] < 8 &&
-    !(season === "Forelent" && "forefeast" in dayData)
+    !(
+      season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData)
+    )
   ) {
     document.getElementById("chapter").innerHTML =
       verseHead +
