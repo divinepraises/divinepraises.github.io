@@ -399,8 +399,12 @@ async function arrangeSpecialSunday(
       dayData["troparia"] = await getCommonText("troparia", dayData);
       dayData["troparia"].push(specialDayData["troparia"]);
       dayName = specialDayData["day name"] + " " + dayName;
-      dayData["name"] = specialDayData["name"].concat(dayData["name"]);
-      dayData["type"] = specialDayData["type"].concat(dayData["type"]);
+      if (
+        dayData["name"][dayData["name"].length - 1] != specialDayData["name"][0]
+      ) {
+        dayData["name"] = dayData["name"].concat(specialDayData["name"]);
+        dayData["type"] = dayData["type"].concat(specialDayData["type"]);
+      }
     } else if (dd === 17) {
       // special case: Daniel and youths
       // 3 sun, 3 forefathers, 2 Daniel, 2 youths, g forefathers
@@ -670,7 +674,6 @@ async function loadTextBeginning(
   }
 
   const isWeekday = dayOfWeek >= 1 && dayOfWeek <= 5;
-  const isLytia = "lytia" in vespersMenaionData && dayData["class"] >= 10;
   const isEasterWeek = season === "EasterWeek" && dayOfWeek > 0;
   const isPentecostMonday =
     vespersTriodionData && "kneeling_prayers" in vespersTriodionData;
