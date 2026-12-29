@@ -1486,8 +1486,9 @@ async function selectKondak(
     "kontakia" in dayTriodionData
   ) {
     // sat of fathers + feast
-    if (hour === "1hour" || hour === "6hour") return prePostFeastKontakion;
-    else return dayTriodionData["kontakia"];
+    if ((hour === "1hour" || hour === "6hour") && prePostFeast != "") return prePostFeastKontakion;
+    if (hour === "1hour" || hour === "6hour") return getTextIfArray(dayData["kontakia"]);
+    return dayTriodionData["kontakia"];
   } else if (dayTriodionData != undefined && "kontakia" in dayTriodionData) {
     // other Triod
     return dayTriodionData["kontakia"];
