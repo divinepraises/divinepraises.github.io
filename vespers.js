@@ -3731,7 +3731,7 @@ async function makePsalm140(
         if (
           fourth_element != "g" &&
           fourth_element != "gn" &&
-          !isNaN(parseInt(fourth_element))
+          isNaN(parseInt(fourth_element))
         ) {
           // there are 4 stycheras in the first set of the saint
           stycheras = psalm140OctoechosStycheras
