@@ -3641,8 +3641,13 @@ async function makePsalm140(
     stycheras = vespersOctoechosData["ps140"].concat(
       vespersTriodionData["ps140"],
     );
-    stycheraScheme = Array(6).fill(1);
-    numStycheras = 6;
+    if (stycheras.length === 11) {
+      stycheraScheme = Array(6).fill(1);
+      numStycheras = 6;
+    } else if (stycheras.length === 10) {
+      stycheraScheme = [2].concat(Array(4).fill(1));
+      numStycheras = 5;
+    }
   } else if (
     dayOfWeek > 1 &&
     dayOfWeek < 6 &&
