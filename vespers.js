@@ -3716,11 +3716,13 @@ async function makePsalm140(
     if (dayData["class"] >= 8) {
       // with Poly
       if (numTriodionStycheras === 4) {
+        let offset = 0;
+        if (numSetsTriodionStycheras === 2) offset += 1;
         stycheras = psalm140OctoechosStycheras
           .slice(0, 4)
-          .concat(vespersTriodionData["ps140"].slice(0, 5))
+          .concat(vespersTriodionData["ps140"].slice(0, 5 + offset))
           .concat(psalm140menaionStycheras.slice(0, 4))
-          .concat(vespersTriodionData["ps140"].slice(5, 8));
+          .concat(vespersTriodionData["ps140"].slice(5 + offset, 8 + offset));
         stycheraScheme = Array(10).fill(1);
         numStycheras = 10;
       } else {
@@ -3731,7 +3733,7 @@ async function makePsalm140(
         if (
           fourth_element != "g" &&
           fourth_element != "gn" &&
-          !isNaN(parseInt(fourth_element))
+          isNaN(parseInt(fourth_element))
         ) {
           // there are 4 stycheras in the first set of the saint
           stycheras = psalm140OctoechosStycheras
