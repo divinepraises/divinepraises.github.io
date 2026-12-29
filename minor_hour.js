@@ -1460,6 +1460,16 @@ async function selectKondak(
         return getTextIfArray(dayData["kontakia"]);
       else return getTextIfArray(dayTriodionData["kontakia"]);
     }
+    if (
+      season === "Forelent" &&
+      "special_rubric" in dayData &&
+      dayData["special_rubric"] === "1&2 finding"
+    ) {
+      // p 258, Feb 24 on Sun of forelent
+      if (hour === "1hour" || hour === "6hour")
+        return getTextIfArray(dayTriodionData["kontakia"]);
+      else return getTextIfArray(dayData["kontakia"]);
+    }
     if (hour === "1hour" || hour === "9hour") {
       const sundayKond = await getData(
         `${address}\\octoechos\\sunday_troparia_kontakia.json`,
