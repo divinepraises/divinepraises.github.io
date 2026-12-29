@@ -548,14 +548,19 @@ async function arrangeRoyalHours(additionalElements, hour, priest) {
       if (full === "1") {
         // 3 > 0, 1 // 5 > 2 3
         res += `
-                        <i>${verses[i - 3]}</i><br><br>
-                        ${stichera}<br><br>
-                        <i>${verses[i - 2]}</i><br><br>
-                        ${stichera}<br><br>`;
+                <i>${verses[i - 3]}</i><br><br>
+                ${stichera}<br><br>
+                <i>${verses[i - 2]}</i><br><br>
+                ${stichera}<br><br>`;
+      } else if (hour === "1hour" || hour === "6hour") {
+        // if shortened, select different verses at differet hrs
+        res += `
+                <i>${verses[i - 3]}</i><br><br>
+                ${stichera}<br><br>`;
       } else {
         res += `
-                        <i>${verses[i - 3]}** ${verses[i - 2]}</i><br><br>
-                        ${stichera}<br><br>`;
+                <i>${verses[i - 2]}</i><br><br>
+                ${stichera}<br><br>`;
       }
     } else if (stichera[stichera.length - 2] === "v") {
       // last stychera of 9th hour not on Epiphany
