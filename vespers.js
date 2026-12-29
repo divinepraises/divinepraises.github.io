@@ -619,8 +619,18 @@ async function loadTextBeginning(
         dayOfWeek === 6 &&
         dayData["class"] < 8
       ) {
-        dayData["class"] = 6;
-        vespersMenaionData["ps140"] = vespersTriodionData["ps140"];
+        if ("forefeast" in dayData || "postfeast" in dayData) {
+          dayData["class"] = 6;
+          vespersMenaionData["ps140"] = vespersMenaionData["ps140"]
+            .slice(0, 4)
+            .concat(vespersTriodionData["ps140"])
+            .concat(vespersMenaionData["ps140"].slice(5, 7));
+          vespersMenaionData["ps140"][9] = "g";
+          vespersMenaionData["ps140"][11] = "n";
+        } else {
+          dayData["class"] = 6;
+          vespersMenaionData["ps140"] = vespersTriodionData["ps140"];
+        }
       } else if (
         season === "HolyWeek" ||
         (season === "EasterWeek" &&
@@ -1133,15 +1143,14 @@ async function loadTextEnding(
         }
         Object.assign(vespersMenaionData, vespersTriodionData);
         Object.assign(dayData, dayTriodionData);
-      } else if (
-        season === "Forelent" &&
-        seasonWeek === 3 &&
-        dayOfWeek === 6 &&
-        dayData["class"] >= 8
-      ) {
-        dayData["troparia"] = dayData["troparia"].concat(
-          dayTriodionData["troparia"],
-        );
+      } else if (season === "Forelent" && seasonWeek === 3 && dayOfWeek === 6) {
+        if (dayData["class"] >= 8) {
+          dayData["troparia"] = dayData["troparia"].concat(
+            dayTriodionData["troparia"],
+          );
+        } else {
+          dayData["troparia"] = dayTriodionData["troparia"];
+        }
       } else if (
         season === "Forelent" &&
         dayOfWeek === 0 &&
@@ -1231,7 +1240,6 @@ async function loadTextEnding(
     "special_prokimenon_index" in vespersMenaionData;
 
   var ekteniaData;
-  var priestPrayers;
   var priestOrDeacon = "";
   if (priest == "1") {
     ekteniaData = await getData(`${address}\\horologion\\ektenias.json`);
@@ -1764,12 +1772,15 @@ async function makeLentenEnding(
   // 1) full Ephrem and full conclusion (all cases except following)
   // 2) 3-prostration Ephrem and half conclusion (Sun evenings - Dol p381)
   // 3) 3-prostration Ephrem and full conclusion (feasts - p267)
-  // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284, forefeast on Wed/Fri of forelent 242)
+  // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284, fore/postfeast on Wed/Fri of forelent 242)
   // 5) no Ephrem (or prostrations) and full conclusion (forelent Thu and Sat p377)
   const noEphrem =
     (season === "Forelent" &&
       seasonWeek === 3 &&
-      (dayOfWeek === 4 || dayOfWeek === 6 || "forefeast" in dayData)) ||
+      (dayOfWeek === 4 ||
+        dayOfWeek === 6 ||
+        "forefeast" in dayData ||
+        "postfeast" in dayData)) ||
     (season === "Lent" && dayOfWeek === 6) ||
     dayClass >= 8;
   const smallEphrem =
@@ -1778,7 +1789,8 @@ async function makeLentenEnding(
     (season === "Lent" && dayOfWeek === 6) ||
     dayOfWeek === 1 ||
     dayClass >= 11 ||
-    (season === "Forelent" && "forefeast" in dayData);
+    (season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData));
 
   var text = "";
   if ((!noEphrem && !smallEphrem) || (dayOfWeek === 1 && dayClass < 8)) {
@@ -1834,7 +1846,10 @@ export async function makeTroparia(
     isLenten &&
     dayOfWeek < 6 &&
     !("no_kathisma" in dayData) &&
-    !("forefeast" in dayData && season === "Forelent")
+    !(
+      season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData)
+    )
   ) {
     const lentenTrop = (
       await getData(`${address}\\horologion\\lenten_vespers.json`)
@@ -2820,7 +2835,21 @@ export async function makeAposticha(
         return aposticha;
       }
     }
-    if (prePostFeast != "") {
+    if (
+      season === "Forelent" &&
+      seasonWeek === 3 &&
+      dayOfWeek === 6 &&
+      prePostFeast != "" &&
+      dayData[prePostFeast] === "02//02"
+    ) {
+      // pre/post-feast of Hypapante
+      const apostMen = vespersMenaionData["aposticha"];
+      aposticha += `
+        <div class="rubric">Tone ${apostMain[3]}</div>
+        <i>${glory}</i><br><br>${apostMain[5]}<br><br>
+        <div class="rubric">Tone ${apostMen[apostMen.length - 3]}</div>
+        <i>${andNow}</i><br><br>${apostMen[apostMen.length - 1]}<br><br>`;
+    } else if (prePostFeast != "") {
       const apostMen = vespersMenaionData["aposticha"];
       aposticha += `<div class="rubric">Tone ${apostMen[apostMen.length - 3]}</div>`;
       aposticha += `<i>${gloryAndNow}</i><br><br>${apostMen[apostMen.length - 1]}<br><br>`;
@@ -4144,7 +4173,10 @@ async function makePsalm140(
       if (
         stychera === "n" &&
         ((dayOfWeek === 0 && dayData["class"] <= 10) ||
-          (dayOfWeek === 6 && dayData["class"] < 11 && prePostFeast != "") ||
+          (dayOfWeek === 6 &&
+            dayData["class"] < 11 &&
+            prePostFeast != "" &&
+            dayData[prePostFeast] != "02//02") ||
           // july 31
           (dayOfWeek === 6 &&
             "crossDismissal" in dayData &&
@@ -4166,13 +4198,13 @@ async function makePsalm140(
         break;
       }
       if (
-        (stychera === "gn" &&
-          !gloryWasAdded &&
+        stychera === "gn" &&
+        ((!gloryWasAdded &&
           dayOfWeek === 0 &&
           (prePostFeast != "" || dayData["class"] <= 10)) ||
-        (dayOfWeek === 6 &&
-          prePostFeast != "" &&
-          !("special_prokimenon_index" in vespersMenaionData))
+          (dayOfWeek === 6 &&
+            prePostFeast != "" &&
+            !("special_prokimenon_index" in vespersMenaionData)))
       ) {
         // add festal theotokion as glory, if it is a Sunday
         stychera = "g";

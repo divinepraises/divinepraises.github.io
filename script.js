@@ -827,8 +827,50 @@ export function dayTransfer(season, seasonWeek, dayOfWeek, dd, mm) {
     ((seasonWeek === 3 && dayOfWeek === 3) ||
       (seasonWeek === 3 && dayOfWeek === 5))
   ) {
-    // 3 hierarchs on Sat for Dead/wed or fri of meatfare -> day before (reverse)
+    // 3 hierarchs on wed or fri of meatfare -> day before (reverse)
     return ["29", "01"];
+  }
+  if (
+    dd == 13 &&
+    mm == 2 &&
+    season === "Forelent" &&
+    ((seasonWeek === 2 && dayOfWeek === 5) ||
+      (seasonWeek === 3 && dayOfWeek === 2) ||
+      (seasonWeek === 3 && dayOfWeek === 4))
+  ) {
+    // st Cyrill and Methodius on Sat for Dead/wed or fri of meatfare -> day before (reverse)
+    return ["14", "02"];
+  }
+  if (
+    dd == 14 &&
+    mm == 2 &&
+    season === "Forelent" &&
+    ((seasonWeek === 3 && dayOfWeek === 3) ||
+      (seasonWeek === 3 && dayOfWeek === 5))
+  ) {
+    // st Cyrill and Methodius on wed or fri of meatfare -> day before (reverse)
+    return ["13", "02"];
+  }
+  if (
+    dd == 23 &&
+    mm == 2 &&
+    season === "Forelent" &&
+    ((seasonWeek === 2 && dayOfWeek === 5) ||
+      (seasonWeek === 3 && dayOfWeek === 2) ||
+      (seasonWeek === 3 && dayOfWeek === 4))
+  ) {
+    // 1 and 2 finding on Sat for Dead/wed or fri of meatfare -> day before (reverse)
+    return ["24", "02"];
+  }
+  if (
+    dd == 24 &&
+    mm == 2 &&
+    season === "Forelent" &&
+    ((seasonWeek === 3 && dayOfWeek === 3) ||
+      (seasonWeek === 3 && dayOfWeek === 5))
+  ) {
+    //  1 and 2 finding on wed or fri of meatfare -> day before (reverse)
+    return ["23", "02"];
   }
   if (
     dd == 26 &&

@@ -312,7 +312,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     dayTriodionData,
     isLenten &&
       dayData["class"] < 8 &&
-      !(season === "Forelent" && "forefeast" in dayData),
+      !(
+        season === "Forelent" &&
+        ("forefeast" in dayData || "postfeast" in dayData)
+      ),
   ).then((tropar) => {
     document.getElementById("troparia").innerHTML = tropar;
   });
@@ -321,7 +324,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     isLenten &&
     dayData["class"] < 8 &&
     !(dayTriodionData != undefined && "kontakia" in dayTriodionData) &&
-    !(season === "Forelent" && "forefeast" in dayData)
+    !(
+      season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData)
+    )
   )
     document.getElementById("kontakia_header").innerHTML =
       `<div class="subhead">Lenten troparia</div>`;
@@ -341,7 +347,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     dayTriodionData,
     isLenten &&
       dayData["class"] < 8 &&
-      !(season === "Forelent" && "forefeast" in dayData),
+      !(
+        season === "Forelent" &&
+        ("forefeast" in dayData || "postfeast" in dayData)
+      ),
   ).then((kondak) => {
     document.getElementById("kontakia").innerHTML = kondak;
   });
@@ -350,7 +359,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
   if (
     isLenten &&
     dayData["class"] < 8 &&
-    !(season === "Forelent" && "forefeast" in dayData)
+    !(
+      season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData)
+    )
   )
     theotokionRubric = `<div class="rubric">${cross} During the theotokion, three bows are made.</div>`;
   document.getElementById("theotokion").innerHTML =
@@ -383,7 +395,10 @@ export async function enhanceMinorHour(hour, priest, full, date) {
     hour === "1hour" &&
     isLenten &&
     dayData["class"] < 8 &&
-    !(season === "Forelent" && "forefeast" in dayData)
+    !(
+      season === "Forelent" &&
+      ("forefeast" in dayData || "postfeast" in dayData)
+    )
   ) {
     document.getElementById("chapter").innerHTML =
       verseHead +
@@ -1006,6 +1021,9 @@ async function selectTropar(
       // for the deceased or fathers
       if (Array.isArray(dayTrop) && dayTrop.length === 2)
         return `${dayTrop[0]}<br><br>${glory}<br><br>${dayTrop[1]}`;
+      if (prePostFeast != "" && dayData[prePostFeast] === "02//02") {
+        return `${prePostFeastTroparion}<br><br>${glory}<br><br>${dayTrop}`;
+      }
       return glory + "<br><br>" + dayTrop;
     } else {
       // fatehrs + polyeleios
@@ -1463,11 +1481,12 @@ async function selectKondak(
     dayTriodionData != undefined &&
     season === "Forelent" &&
     seasonWeek === 3 &&
-    dayData["class"] >= 8 &&
+    (dayData["class"] >= 8 ||
+      (prePostFeast != "" && dayData[prePostFeast] === "02//02")) &&
     "kontakia" in dayTriodionData
   ) {
     // sat of fathers + feast
-    if (hour === "1hour" || hour === "6hour") return dayData["kontakia"];
+    if (hour === "1hour" || hour === "6hour") return prePostFeastKontakion;
     else return dayTriodionData["kontakia"];
   } else if (dayTriodionData != undefined && "kontakia" in dayTriodionData) {
     // other Triod
@@ -1609,7 +1628,7 @@ async function selectKondak(
     dayData[prePostFeast] === "12//25" &&
     "no_kathisma" in dayData
   ) {
-    // Dec 26 - special kintakion (unless on Sun)
+    // Dec 26 - special kontakion (unless on Sun)
     return getTextIfArray(dayData["kontakia"]);
   }
 
