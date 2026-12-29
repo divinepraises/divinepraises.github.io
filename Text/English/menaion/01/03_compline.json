@@ -1,0 +1,66 @@
+{
+  "refrain": "Glory be to You, our God, glory be to You!",
+  "comment": "Three-odes in Tones 2 and 6.<br>They are modeled on the Three-odes of Holy Wednesday and Holy Friday, respectively, and have the acrostics: \"To Wednesday I sing\" and \"Before Sabbath\".<br>(For this canon, choosing to 'Shorten the canon' above will remove only the repetitions. All the constituent parts will remain.)<br><br>",
+  "troparia_number": 6,
+  "repeat_hirmi": 2,
+  "matinslike": true,
+  "odes": [
+    {
+      "ode": "3",
+      "hirmos": "You have established me on the rock of faith,* and You have emboldened my mouth against my enemies.* For my spirit rejoices when I sing: there is none as holy as our God* and none more righteous than You, O Lord.",
+      "troparia": [
+        [
+          "Vain was the counsel of Herod, who, looking to obtain freedom, iniquitously slew the infants; for Christ our Redeemer, in being baptized, grants everyone life which cannot be slain.",
+          "The wicked assembly of Herod slew the new generation of infants, filling Bethlehem with blood; but now Christ comes to create many children of the Church through baptism."
+        ]
+      ]
+    },
+    {
+      "ode": "5",
+      "hirmos": "Early I seek You, O Word of God,* Who without change did empty Yourself in Your compassion* and Who willed to be baptized by a hand of a servant.* Grant peace to me, the fallen one, O You Who loves mankind.",
+      "troparia": [
+        [],
+        [
+          "Having our minds purified, and, in preparation, cleansed through partaking of the divine Mystery of the awe-inspiring dispensation, let us, all the faithful, come to meet Christ, Who comes to cleanse us by the streams of Jordan.",
+          "See the voice of the Word, O friends, the luminary of the Sun, the friend of the Bridegroom, who cries out to the people: “Repent and haste to purify yourselves to meet the Creator!”"
+        ]
+      ]
+    },
+    {
+      "ode": "8",
+      "hirmos": "Whereas the command of the tyrant prevailed, and the furnace of old was heated sevenfold,* the flames did not burn the children,* who having trampled underfoot the decree of the king, cried aloud:* “O all you works of the Lord, praise the Lord and supremely exalt Him throughout all ages.”",
+      "troparia": [
+        [
+          "Pouring forth the streams of tears from our eyes, O faithful, let us cleanse all the filth of our souls, and, let us see the Light of the Light through the Light, when Christ comes to be baptized; for the Father bore witness to Him from heaven, and the advent of the Holy Spirit in the form of a dove shines forth.",
+          "Christ, Who takes away every tear from every face, comes forth, painlessly causing the greatly painful afflictions of our souls to cease through water, and restoring mankind of old by regeneration, those who supremely exalt Him throughout all ages.",
+          "Souls are made holy through the bath of the baptism, full of grace, and throgh the fire of the Spirit Who cleanses from the passions and burns all the essense of wickedness, and gives the grace to cry out in compunction: we supremely exalt You, O Christ, throughout all ages!"
+        ],
+        [
+          "Let us shake the sleep of wixkedness from our eyelids, O faithful, let us remove all evil from our hearts, and wash out minds with warm tears, so that we may be shown to see the One Who showed Himself and to glorify Christ for all ages.",
+          "Let us, O faithful, not contribute foul words of evil thoughts, but having learned from the divine Word, let us now bring divine hymns to the Word, Who appeared in the flesh for our sake, and enlightened those in darkness, and Whom the whole creation blesses and glorifies for all ages.",
+          "The depths of the hidden mystery of wisdom is now apperent to men, the abyss of the judgments of God is now revealed to the faithful as God appears in the flesh on earth for the restoration of the human race. Him the whole creation blesses and glorifies for all ages.",
+          "“O John, you refuse just to obey Me immediately. Leave it be, for for thus it becomes us truly to fulfill all righteousness,” the Master said to the servant. Him the whole creation blesses and glorifies for all ages."
+        ]
+      ],
+      "katavasia": "All the faithful, who have mocked the monument of wickedness of the cruel of Herod,* come to the Jordan, that we may behold Christ the Redeemer* baptized in the flesh by the Forerunner in its streams.* He Whom all creation blesses and glorifies for all ages."
+    },
+    {
+      "ode": "9",
+      "hirmos": " Come let us magnify the undefiled and most holy Mother of Emmanuel* with pure souls and undefiled lips.* and through her let us bring our prayer to the Child she has born:* spare our souls, O Christ God, and save us.<br><span class=\"rubric\">(inclination)</span>",
+      "troparia": [
+        [
+          "Let no one be foolish or ungrateful to Christ, let nobody offend or reproach His long-suffering patience and goodness; but with fear and joy let us serve Him, singing: “Spare our souls, O Christ God, and save us.”",
+          "Speaking to the disobedient people, the forerunner said: “Who showed you how to escape the coming wrath, O spawn of vipers? Therefore, show fruits worthy of repentance, crying out: “Spare our souls, O Christ God, and save us.”",
+          "O the audacity of blind ignorance! For the foreigners venerated Christ as the Redeemer, honoring Him with gifts; but His countrymen savagely sought to slay Him as newborn. Spare our souls, O Christ God, and save us."
+        ],
+        [
+          "Correcting the all-destructing fall of Adam, the new Adam has appeared, gloriously granting the liberty of the supernatural life through baptism.",
+          "Fulfilling the natural law and prophets, and completing the truth, the Saviour of all now bows under the hand of a servant, snatching the fallen man from servitude to the enemy.",
+          "A great light shone upon the gentiles, a divine dawn illumined those in darkness: Christ, the Sun of glory, shone upon those who from of old have sat in the shadow of death.",
+          "Angelic hosts surrounded the Redeemer while He was baptized in the Jordan, and with trembling they hymned the great mystery of His ineffable condescension. "
+        ]
+      ],
+      "katavasia": "More honourable than the cherubim,* and by far more glorious than the seraphim,* ever a virgin, you gave birth to God the Word,* O true Mother of God, we magnify you.<br><span class=\"rubric\">(inclination)</span>"
+    }
+  ]
+}
