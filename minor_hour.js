@@ -1485,7 +1485,7 @@ async function selectKondak(
       (prePostFeast != "" && dayData[prePostFeast] === "02//02")) &&
     "kontakia" in dayTriodionData
   ) {
-    // sat of fathers + feast
+    // sat of fathers + (pre/post)feast
     if ((hour === "1hour" || hour === "6hour") && prePostFeast != "") return prePostFeastKontakion;
     if (hour === "1hour" || hour === "6hour") return getTextIfArray(dayData["kontakia"]);
     return dayTriodionData["kontakia"];
