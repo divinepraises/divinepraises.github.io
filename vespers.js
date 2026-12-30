@@ -1172,9 +1172,14 @@ async function loadTextEnding(
       ) {
         Object.assign(dayData, dayTriodionData);
       } else if (season === "Lent" && seasonWeek != 2 && dayOfWeek === 0) {
-        dayData["troparia"] = dayTriodionData["troparia"];
+        if (dayData["class"] < 8)
+          dayData["troparia"] = dayTriodionData["troparia"];
+        else
+          dayData["troparia"] = dayData["troparia"].concat(
+            dayTriodionData["troparia"],
+          );
         if (seasonWeek === 3) {
-          dayData["name"] = [];
+          if (dayData["class"] < 8) dayData["name"] = [];
           dayData["crossDismissal"] = dayTriodionData["crossDismissal"];
         }
       } else if (
@@ -1961,7 +1966,13 @@ export async function makeTroparia(
     prePostFeast === "forefeast" ||
     specialSundayName === "fathers" ||
     ("specialDismissal" in dayData && !isGreatVespers && dayOfWeek === 6) || // Sat for dead/Lazarus
-    "as theotokion" in dayData // july 25
+    "as theotokion" in dayData || // july 25
+    (season === "Pentecost" && seasonWeek === 2 && dayOfWeek === 0) ||
+    "TheotokosDismissal" in dayData || // a feast of the Mother of God that is not a vigil
+    (season === "Lent" &&
+      dayOfWeek === 0 &&
+      (seasonWeek === 1 || seasonWeek === 3) &&
+      dayData["class"] >= 8) // poly on 1 or 3 Sun of Lent
   ) {
     theotokion = dayTrop[dayTrop.length - 1];
     dayTrop.pop();
@@ -1974,9 +1985,6 @@ export async function makeTroparia(
     theotokion = (
       await getData(`${address}\\triodion\\${season}\\${seasonWeek - 1}0.json`)
     )["troparia"];
-  } else if (season === "Pentecost" && seasonWeek === 2 && dayOfWeek === 0) {
-    theotokion = dayTrop[dayTrop.length - 1];
-    dayTrop.pop();
   } else if (season === "Pentecost" && seasonWeek === 2 && dayOfWeek > 0) {
     const troparia = (
       await getData(`${address}\\triodion\\${season}\\${seasonWeek - 1}0.json`)
@@ -2054,10 +2062,6 @@ export async function makeTroparia(
       "troparia"
     ];
     if (dayOfWeek === 6) dayTrop = [];
-  } else if ("TheotokosDismissal" in dayData) {
-    // a feast of the Mother of God that is not a vigil
-    theotokion = dayTrop[dayTrop.length - 1];
-    dayTrop.pop();
   } else {
     // we end up here if it is not a vigil
     let tropGlas = parseInt(dayTrop[dayTrop.length - 1].match(/\d+/)[0], 10);
