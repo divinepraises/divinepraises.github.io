@@ -1194,6 +1194,10 @@ async function selectTropar(
       // or any hour in pre-Lent
       return `${glory}<br><br>${sundayTrop["troparia"][glas]}`;
     } else if (season === "Lent" && seasonWeek != 2) {
+      // named Sunday in Lent
+      if (dayData["class"] >= 8 && (hour === "3hour" || hour === "9hour")) {
+        return `${sundayTrop["troparia"][glas]}<br><br>${glory}<br><br>${getTextIfArray(dayData["troparia"])}`;
+      }
       return `${sundayTrop["troparia"][glas]}<br><br>${glory}<br><br>${dayTriodionData["troparia"]}`;
     }
 
