@@ -593,10 +593,20 @@ async function loadTextBeginning(
             constructDayName(dayData, false);
         }
       }
-      if ("name" in dayTriodionData && season === "Lent") {
-        // Climacus and Mary
-        dayData["name"] = dayTriodionData["name"];
-        dayData["type"] = dayTriodionData["type"];
+      if (
+        "name" in dayTriodionData &&
+        season === "Lent" &&
+        dayTriodionData["name"] != ""
+      ) {
+        if (dayData["class"] < 8) {
+          dayData["name"] = dayTriodionData["name"];
+          dayData["type"] = dayTriodionData["type"];
+          dayData["saint"] = dayTriodionData["saint"];
+        } else {
+          dayData["name"].push(dayTriodionData["name"]);
+          dayData["type"].push(dayTriodionData["type"]);
+          dayData["saint"].push(dayTriodionData["saint"]);
+        }
       }
       if (season === "EasterWeek" && (dayOfWeek === 0 || dayData["class"] < 8))
         Object.assign(dayData, dayTriodionData);
