@@ -1470,7 +1470,7 @@ async function selectKondak(
       else return getTextIfArray(dayTriodionData["kontakia"]);
     }
     if (
-      season === "Forelent" &&
+      (season === "Forelent" || (season === "Lent" && seasonWeek != 2)) &&
       "special_rubric" in dayData &&
       dayData["special_rubric"] === "1&2 finding"
     ) {
