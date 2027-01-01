@@ -881,7 +881,13 @@ async function loadTextBeginning(
   } else if (
     isGreatVespers &&
     (!isLenten || (isLenten && dayOfWeek === 1)) &&
-    !(season === "EasterWeek")
+    !(
+      season === "EasterWeek" ||
+      (season === "Forelent" &&
+        seasonWeek === 3 &&
+        dayOfWeek > 1 &&
+        dayData["class"] === 8)
+    )
   ) {
     document.getElementById("kathismaSelector").innerHTML = `
           <label><input type="radio" name="kathismaChoice" value="verses" checked> Only verses</label><br>
@@ -1052,7 +1058,11 @@ async function loadTextBeginning(
   if (isGreatVespers || isPentecostMonday) {
     if (
       (isStBasil && priest === "1" && (isWeekday || season === "EasterWeek")) ||
-      isLenten
+      isLenten ||
+      (season === "Forelent" &&
+        seasonWeek === 3 &&
+        dayOfWeek > 0 &&
+        dayData["class"] <= 8)
     ) {
       document.getElementById("ektenia_augmented_great").innerHTML = "";
     } else if (priest === "1") {
@@ -1254,7 +1264,7 @@ async function loadTextEnding(
       "special_prokimenon_index" in vespersTriodionData) ||
     "special_prokimenon_index" in vespersMenaionData;
 
-  var ekteniaData;
+  var ekteniaData, priestPrayers;
   var priestOrDeacon = "";
   if (priest == "1") {
     ekteniaData = await getData(`${address}\\horologion\\ektenias.json`);
@@ -1381,7 +1391,14 @@ async function loadTextEnding(
       );
   } else if (isEasterWeek) {
     document.getElementById("ektenia_augmented_or_ps33").innerHTML = "";
-  } else if (!isGreatVespers && !isLenten && !isPentecostMonday) {
+  } else if (
+    (!isGreatVespers && !isLenten && !isPentecostMonday) ||
+    (season === "Forelent" &&
+      seasonWeek === 3 &&
+      dayOfWeek > 0 &&
+      dayOfWeek < 3 &&
+      dayData["class"] === 8)
+  ) {
     if (priest == "1") {
       document.getElementById("ektenia_augmented_or_ps33").innerHTML =
         makeEktenia(ekteniaData["augmented"], priestOrDeacon, "augmented") +
@@ -2505,7 +2522,7 @@ export async function makeAposticha(
     }
   } else if (
     season === "Forelent" &&
-    dayData["class"] >= 8 &&
+    (dayData["class"] >= 10 || (seasonWeek < 3 && dayData["class"] >= 8)) &&
     "aposticha_verses" in vespersMenaionData
   ) {
     apostVerses = vespersMenaionData["aposticha_verses"];
@@ -2788,7 +2805,10 @@ export async function makeAposticha(
   } else if (
     vespersTriodionData != undefined &&
     season != "PostPentecost" &&
-    !(season === "Forelent" && dayData["class"] >= 8)
+    !(
+      season === "Forelent" &&
+      ((dayData["class"] >= 8 && seasonWeek < 3) || dayData["class"] >= 10)
+    )
   ) {
     // triodion weekday
     apostMain = vespersTriodionData["aposticha"];
@@ -4096,7 +4116,10 @@ async function makePsalm140(
   } else {
     // great vespers not on Sunday
     stycheras = psalm140menaionStycheras;
-    if ("six stichera" in vespersMenaionData) {
+    if (
+      "six stichera" in vespersMenaionData ||
+      (season === "Forelent" && seasonWeek === 3 && dayData["class"] <= 8) // Dol 259
+    ) {
       forceNumSticheras = 6;
       stycheraScheme = Array(numStycheras).fill(
         Math.floor(forceNumSticheras / numStycheras),
@@ -4456,7 +4479,13 @@ async function makeKathisma(
   }
 
   var k;
-  const isGreatVespers = dayClass >= 8 && !(season === "Lent" && dayOfWeek > 1);
+  const isGreatVespers =
+    dayClass >= 8 &&
+    !(
+      (season === "Lent" ||
+        (season === "Forelent" && seasonWeek === 3 && dayClass === 8)) &&
+      dayOfWeek > 1
+    );
   const long_scheme =
     season === "HolyWeek" ||
     season === "Lent" ||
