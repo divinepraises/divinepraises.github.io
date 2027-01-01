@@ -886,6 +886,7 @@ async function loadTextBeginning(
       (season === "Forelent" &&
         seasonWeek === 3 &&
         dayOfWeek > 1 &&
+        dayOfWeek < 6 &&
         dayData["class"] === 8)
     )
   ) {
@@ -1737,20 +1738,28 @@ export async function makeEndingBlockMajor(
     finalTheotokion = EasterData["shine"];
     gloryOrAnesti = EasterData["troparion"].join("* ");
   }
-
+  const is3rdPrelent =
+    season === "Forelent" &&
+    seasonWeek === 3 &&
+    dayOfWeek > 3 &&
+    dayData["class"] <= 8;
   const greatDismissal =
-    dayOfWeek === 0 ||
-    dayOfWeek === 6 ||
-    isEntrance ||
-    isGreatVespers ||
-    dayData["class"] > 6 ||
-    (isEasterWeek && (!isLenten || dayOfWeek === 1 || dayData["class"] >= 11));
+    (dayOfWeek === 0 ||
+      dayOfWeek === 6 ||
+      isEntrance ||
+      isGreatVespers ||
+      dayData["class"] > 6 ||
+      (isEasterWeek &&
+        (!isLenten || dayOfWeek === 1 || dayData["class"] >= 11))) &&
+    !is3rdPrelent;
   const addFinalTheotokion =
-    !isLenten ||
-    (dayOfWeek === 1 && isGreatVespers) ||
-    dayOfWeek === 6 ||
-    dayData["class"] >= 11 ||
-    "no_kathisma" in dayData;
+    ((!isLenten ||
+      (dayOfWeek === 1 && isGreatVespers) ||
+      dayOfWeek === 6 ||
+      dayData["class"] >= 11 ||
+      "no_kathisma" in dayData) &&
+      !is3rdPrelent) ||
+    (is3rdPrelent && prePostFeast != undefined);
   if (priest === "1") {
     if (greatDismissal)
       res += `
@@ -1804,9 +1813,9 @@ async function makeLentenEnding(
   // 1) full Ephrem and full conclusion (all cases except following)
   // 2) 3-prostration Ephrem and half conclusion (Sun evenings - Dol p381)
   // 3) 3-prostration Ephrem and full conclusion (feasts - p267)
-  // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284, fore/postfeast on Wed/Fri of forelent 242)
+  // 4) no Ephrem nor conclusion (Fri Lent evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284, fore/postfeast on Wed/Fri of forelent 242)
   // 5) no Ephrem and full conclusion (forelent Thu and Sat p377)
-  // 5) no Ephrem, nor prostrations and full conclusion (forelent Thu and Sat & vigil p247)
+  // 6) no Ephrem, nor prostrations and full conclusion (forelent Thu and Sat & vigil p247)
   const noEphrem =
     (season === "Forelent" &&
       seasonWeek === 3 &&
@@ -4433,7 +4442,7 @@ async function makeKathisma(
     document.getElementById("kathisma").innerHTML = `
         <div class="subhead">Verses of the 1st kathisma</div>
         ${psalmData}<br>
-        ${tripleAlleluia.split("<br>")[1]}<br>`;
+        ${tripleAlleluia.split("<br>")[1]}<br><br>`;
     makeSmallEktenia(priest, priestOrDeacon, ekteniaData);
     return;
   }
@@ -4490,7 +4499,8 @@ async function makeKathisma(
     !(
       (season === "Lent" ||
         (season === "Forelent" && seasonWeek === 3 && dayClass === 8)) &&
-      dayOfWeek > 1
+      dayOfWeek > 1 &&
+      dayOfWeek < 6
     );
   const long_scheme =
     season === "HolyWeek" ||
