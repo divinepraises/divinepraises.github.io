@@ -1194,6 +1194,10 @@ async function selectTropar(
       // or any hour in pre-Lent
       return `${glory}<br><br>${sundayTrop["troparia"][glas]}`;
     } else if (season === "Lent" && seasonWeek != 2) {
+      // named Sunday in Lent
+      if (dayData["class"] >= 8 && (hour === "3hour" || hour === "9hour")) {
+        return `${sundayTrop["troparia"][glas]}<br><br>${glory}<br><br>${getTextIfArray(dayData["troparia"])}`;
+      }
       return `${sundayTrop["troparia"][glas]}<br><br>${glory}<br><br>${dayTriodionData["troparia"]}`;
     }
 
@@ -1466,7 +1470,7 @@ async function selectKondak(
       else return getTextIfArray(dayTriodionData["kontakia"]);
     }
     if (
-      season === "Forelent" &&
+      (season === "Forelent" || (season === "Lent" && seasonWeek != 2)) &&
       "special_rubric" in dayData &&
       dayData["special_rubric"] === "1&2 finding"
     ) {
