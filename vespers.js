@@ -1805,7 +1805,8 @@ async function makeLentenEnding(
   // 2) 3-prostration Ephrem and half conclusion (Sun evenings - Dol p381)
   // 3) 3-prostration Ephrem and full conclusion (feasts - p267)
   // 4) no Ephrem nor conclusion (Fri evenings Triodion p149 of pdf/Dol 398, feast on Mon 266, Annunciation p 284, fore/postfeast on Wed/Fri of forelent 242)
-  // 5) no Ephrem (or prostrations) and full conclusion (forelent Thu and Sat p377)
+  // 5) no Ephrem and full conclusion (forelent Thu and Sat p377)
+  // 5) no Ephrem, nor prostrations and full conclusion (forelent Thu and Sat & vigil p247)
   const noEphrem =
     (season === "Forelent" &&
       seasonWeek === 3 &&
@@ -1850,7 +1851,12 @@ async function makeLentenEnding(
     }
   }
   if (
-    !(noEphrem && season === "Forelent" && (dayOfWeek === 4 || dayOfWeek === 6))
+    !(
+      noEphrem &&
+      season === "Forelent" &&
+      (dayOfWeek === 4 || dayOfWeek === 6) &&
+      dayData["class"] >= 10
+    )
   )
     text += StEphremPrayer(priest, smallEphrem, noEphrem);
   if (noConclusion) return text;
