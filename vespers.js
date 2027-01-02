@@ -142,6 +142,29 @@ export async function enhanceVespers(priest, full, date) {
     );
   }
 
+  if (
+    dayOfWeek === 0 &&
+    "forefeast" in dayData &&
+    "special_rubric" in dayData &&
+    (dayData["special_rubric"] === "two saints on forefeast" ||
+      dayData["special_rubric"] === "two saints on forefeast, remove troparion")
+  ) {
+    // Dol forefeast on Sun rubric
+    vespersMenaionData["ps140"] = vespersMenaionData["aposticha"]
+      .slice(0, 4)
+      .concat(vespersMenaionData["ps140"].slice(0, 4))
+      .concat(
+        vespersMenaionData["ps140"].slice(
+          8,
+          vespersMenaionData["ps140"].length,
+        ),
+      );
+    if (
+      dayData["special_rubric"] === "two saints on forefeast, remove troparion"
+    )
+      dayData["troparia"] = [dayData["troparia"][1]];
+  }
+
   await vespersBeginning(
     vespersData,
     vespersMenaionData,
