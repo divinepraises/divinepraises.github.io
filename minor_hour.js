@@ -1108,15 +1108,26 @@ async function selectTropar(
       }
       if (
         hour === "1hour" ||
-        (hour === "6hour" && prePostFeast != "forefeast") ||
+        hour === "6hour" ||
         dayTriodionData != undefined ||
         dayTrop.length === 0
       ) {
         return `${sundayTrop["troparia"][glas]}<br><br>${glory}<br><br>${prePostFeastTroparion}`;
       }
-      if (hour === "3hour")
+      if (
+        hour === "3hour" &&
+        !(
+          // Dol forefeast on Sun rubric
+          (
+            prePostFeast === "forefeast" &&
+            "special_rubric" in dayData &&
+            dayData["special_rubric"] ===
+              "two saints on forefeast, remove troparion"
+          )
+        )
+      )
         return `${sundayTrop["troparia"][glas]}<br><br>${glory}<br><br>${dayTrop[0]}`;
-      // 9th or 6th at forefeast
+      // 9th
       if (
         (dayTrop.length === 1 && prePostFeast === "postfeast") ||
         (dayTrop.length === 2 &&
